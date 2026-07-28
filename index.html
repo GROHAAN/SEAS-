@@ -1,4 +1,4 @@
-``html
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -71,7 +71,7 @@
                         <label class="text-xs text-slate-600 font-bold block mb-1">Login ID</label>
                         <div class="relative">
                             <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-blue-600 text-base"></i>
-                            <input type="text" value="Ins_Atul3656" class="w-full pl-10 pr-3 py-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                            <input type="text" placeholder="Enter Login ID" class="w-full pl-10 pr-3 py-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
                         </div>
                     </div>
 
@@ -79,7 +79,7 @@
                         <label class="text-xs text-slate-600 font-bold block mb-1">Password</label>
                         <div class="relative">
                             <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-blue-600 text-base"></i>
-                            <input type="password" value="••••••••" class="w-full pl-10 pr-10 py-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                            <input type="password" placeholder="Enter Password" class="w-full pl-10 pr-10 py-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
                             <i class="fa-regular fa-eye-slash absolute right-3.5 top-3.5 text-slate-400 text-base cursor-pointer"></i>
                         </div>
                     </div>
@@ -191,7 +191,6 @@
                     <p class="text-xs text-slate-500 font-medium">Please select an option to continue</p>
                 </div>
 
-                <!-- Option 1: Feeder Survey -->
                 <button onclick="showScreen('screen-feeder-survey')" class="w-full bg-white border border-emerald-300 hover:border-emerald-500 p-4 rounded-3xl shadow-sm text-left flex items-center justify-between group transition">
                     <div class="flex items-center gap-3">
                         <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl border border-emerald-200">
@@ -206,7 +205,6 @@
                     <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-emerald-600 transition"></i>
                 </button>
 
-                <!-- Option 2: Continue Feeder Survey -->
                 <button class="w-full bg-white border border-blue-200 hover:border-blue-400 p-4 rounded-3xl shadow-sm text-left flex items-center justify-between group transition">
                     <div class="flex items-center gap-3">
                         <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl border border-blue-200">
@@ -221,7 +219,6 @@
                     <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-blue-600 transition"></i>
                 </button>
 
-                <!-- Option 3: Feeder Survey Status -->
                 <button class="w-full bg-white border border-purple-200 hover:border-purple-400 p-4 rounded-3xl shadow-sm text-left flex items-center justify-between group transition">
                     <div class="flex items-center gap-3">
                         <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center text-2xl border border-purple-200">
@@ -253,7 +250,7 @@
             </section>
 
 
-            <!-- ================= SCREEN 3: FEEDER SURVEY FORM (100% COMPLETE & UNTRUNCATED) ================= -->
+            <!-- ================= SCREEN 3: FEEDER SURVEY FORM (DROPDOWNS BLANK BY DEFAULT) ================= -->
             <section id="screen-feeder-survey" class="hidden space-y-4">
                 <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-5">
 
@@ -307,53 +304,59 @@
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Region <span class="text-red-500">*</span></label>
                                 <select id="feeder-region" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                    <option>Bhopal</option>
+                                    <option value="">-- Select Region --</option>
+                                    <option value="Bhopal">Bhopal</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Circle <span class="text-red-500">*</span></label>
                                 <select id="feeder-circle" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                    <option>Narmadapuram (O&M)</option>
+                                    <option value="">-- Select Circle --</option>
+                                    <option value="Narmadapuram">Narmadapuram (O&M)</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Division <span class="text-red-500">*</span></label>
                                 <select id="feeder-division" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                    <option>Sohagpur</option>
+                                    <option value="">-- Select Division --</option>
+                                    <option value="Sohagpur">Sohagpur</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Zone / DC <span class="text-red-500">*</span></label>
                                 <select id="feeder-zone" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                    <option>Sohagpur R</option>
+                                    <option value="">-- Select Zone/DC --</option>
+                                    <option value="Sohagpur R">Sohagpur R</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Substation Name <span class="text-red-500">*</span></label>
-                                <select id="feeder-substation" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                    <option>CHARGAON</option>
+                                <select id="feeder-substation" onchange="onFeederSubstationChange()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option value="">-- Select Substation --</option>
+                                    <option value="CHARGAON">CHARGAON</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Substation Code <span class="text-red-500">*</span></label>
-                                <input type="text" value="20205010204" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 font-bold text-base">
+                                <input id="feeder-substation-code" type="text" value="" placeholder="Auto filled on Substation select" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 font-bold text-base">
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Feeder Name <span class="text-red-500">*</span></label>
-                                <select id="feeder-name" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
-                                    <option>NAYAGAONPUMP (2020501020405)</option>
+                                <select id="feeder-name" onchange="onFeederNameChange()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option value="">-- Select Feeder --</option>
+                                    <option value="NAYAGAONPUMP">NAYAGAONPUMP (2020501020405)</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Feeder Code <span class="text-red-500">*</span></label>
-                                <input type="text" value="2020501020405" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 font-bold text-base">
+                                <input id="feeder-code-input" type="text" value="" placeholder="Auto filled on Feeder select" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 font-bold text-base">
                             </div>
                         </div>
                     </div>
@@ -368,22 +371,25 @@
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Feeder Voltage <span class="text-red-500">*</span></label>
                                 <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                    <option>11 KV</option>
-                                    <option>33 KV</option>
+                                    <option value="">-- Select Voltage --</option>
+                                    <option value="11 KV">11 KV</option>
+                                    <option value="33 KV">33 KV</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Metering Type <span class="text-red-500">*</span></label>
                                 <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                    <option>Input Feeder</option>
-                                    <option>Output Feeder</option>
+                                    <option value="">-- Select Metering Type --</option>
+                                    <option value="Input Feeder">Input Feeder</option>
+                                    <option value="Output Feeder">Output Feeder</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">CT/PT Available <span class="text-red-500">*</span></label>
                                 <select id="ctpt-available" onchange="toggleCTPTReason()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option value="">-- Select --</option>
                                     <option value="YES">Yes</option>
                                     <option value="NO">NO</option>
                                 </select>
@@ -392,22 +398,23 @@
                             <div id="ctpt-reason-box" class="opacity-50">
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Reason <span class="text-slate-400 font-normal">(If CT/PT Available = No)</span></label>
                                 <select id="ctpt-reason-select" disabled class="w-full p-3 border border-slate-300 rounded-2xl bg-slate-50 text-slate-900 font-bold text-base">
-                                    <option>Select Reason</option>
-                                    <option>CT Missing</option>
-                                    <option>CT Damaged</option>
-                                    <option>PT Missing</option>
-                                    <option>Other (With Remark)</option>
+                                    <option value="">-- Select Reason --</option>
+                                    <option value="CT Missing">CT Missing</option>
+                                    <option value="CT Damaged">CT Damaged</option>
+                                    <option value="PT Missing">PT Missing</option>
+                                    <option value="Other">Other (With Remark)</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">ME PT Ratio <span class="text-slate-400 font-normal">(Not editable)</span></label>
-                                <input type="text" value="11 kV / 110V" readonly class="w-full bg-slate-100 p-3 border border-slate-300 rounded-2xl text-slate-600 font-bold text-base">
+                                <input type="text" value="" placeholder="11 kV / 110V" readonly class="w-full bg-slate-100 p-3 border border-slate-300 rounded-2xl text-slate-600 font-bold text-base">
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">ME CT Ratio <span class="text-red-500">*</span></label>
                                 <select id="me-ct-ratio" onchange="calculateMF()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option value="">-- Select ME CT Ratio --</option>
                                     <option value="100/5">100/5</option>
                                     <option value="150/5">150/5</option>
                                     <option value="200/5">200/5</option>
@@ -417,7 +424,7 @@
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">MF <span class="text-slate-400 font-normal">(Auto Calculated)</span></label>
-                                <input id="mf-value" type="text" value="2000" readonly class="w-full bg-slate-100 p-3 border border-slate-300 rounded-2xl text-emerald-800 font-black text-lg">
+                                <input id="mf-value" type="text" value="" placeholder="Auto calculated" readonly class="w-full bg-slate-100 p-3 border border-slate-300 rounded-2xl text-emerald-800 font-black text-lg">
                             </div>
 
                             <div>
@@ -432,17 +439,19 @@
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">ME Installed <span class="text-red-500">*</span></label>
                                 <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                    <option>Yes</option>
-                                    <option>NO</option>
+                                    <option value="">-- Select --</option>
+                                    <option value="YES">Yes</option>
+                                    <option value="NO">NO</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">ME Working <span class="text-red-500">*</span></label>
                                 <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                    <option>Working</option>
-                                    <option>Not Working</option>
-                                    <option>Communication Issue</option>
+                                    <option value="">-- Select Working Status --</option>
+                                    <option value="Working">Working</option>
+                                    <option value="Not Working">Not Working</option>
+                                    <option value="Communication Issue">Communication Issue</option>
                                 </select>
                             </div>
 
@@ -467,8 +476,8 @@
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">New Smart Meter Installed <span class="text-red-500">*</span></label>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <label id="smart-meter-yes-btn" class="flex items-center justify-center gap-2 border-2 border-purple-600 bg-purple-50/60 p-3 rounded-2xl cursor-pointer font-bold text-purple-900 text-base">
-                                        <input type="radio" name="smart_meter" value="YES" checked onchange="toggleMeterDetails('YES')" class="w-4 h-4 accent-purple-600">
+                                    <label id="smart-meter-yes-btn" class="flex items-center justify-center gap-2 border border-slate-300 bg-white p-3 rounded-2xl cursor-pointer font-bold text-slate-700 text-base">
+                                        <input type="radio" name="smart_meter" value="YES" onchange="toggleMeterDetails('YES')" class="w-4 h-4 accent-purple-600">
                                         <span>Yes</span>
                                     </label>
                                     <label id="smart-meter-no-btn" class="flex items-center justify-center gap-2 border border-slate-300 bg-white p-3 rounded-2xl cursor-pointer font-medium text-slate-700 text-base">
@@ -479,18 +488,19 @@
                             </div>
 
                             <!-- IF YES BLOCK -->
-                            <div id="if-yes-meter-block" class="space-y-3 border-t pt-3 border-slate-100">
+                            <div id="if-yes-meter-block" class="hidden space-y-3 border-t pt-3 border-slate-100">
                                 <p class="text-xs text-purple-800 font-extrabold uppercase tracking-wider">If Yes</p>
                                 <div>
                                     <label class="text-xs text-slate-700 font-bold block mb-1">New Meter Number <span class="text-red-500">*</span></label>
-                                    <input type="text" value="PS01083833" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                                    <input type="text" placeholder="Enter New Meter No." class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
                                 </div>
                                 <div>
                                     <label class="text-xs text-slate-700 font-bold block mb-1">New Meter Make <span class="text-red-500">*</span></label>
                                     <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                        <option>L&T</option>
-                                        <option>HPL</option>
-                                        <option>Linkwell</option>
+                                        <option value="">-- Select Make --</option>
+                                        <option value="L&T">L&T</option>
+                                        <option value="HPL">HPL</option>
+                                        <option value="Linkwell">Linkwell</option>
                                     </select>
                                 </div>
                                 <div>
@@ -508,22 +518,24 @@
                                 <p class="text-xs text-red-600 font-extrabold uppercase tracking-wider">If No</p>
                                 <div>
                                     <label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Number <span class="text-red-500">*</span></label>
-                                    <input type="text" value="AXS123456" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                                    <input type="text" placeholder="Enter Old Meter No." class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
                                 </div>
                                 <div>
                                     <label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Make</label>
                                     <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                        <option>Secure</option>
-                                        <option>L&T</option>
+                                        <option value="">-- Select Make --</option>
+                                        <option value="Secure">Secure</option>
+                                        <option value="L&T">L&T</option>
                                     </select>
                                 </div>
                                 <div>
                                     <label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Condition <span class="text-red-500">*</span></label>
                                     <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                        <option>Normal</option>
-                                        <option>Defective</option>
-                                        <option>Brunt</option>
-                                        <option>Other (With Remark)</option>
+                                        <option value="">-- Select Condition --</option>
+                                        <option value="Normal">Normal</option>
+                                        <option value="Defective">Defective</option>
+                                        <option value="Brunt">Brunt</option>
+                                        <option value="Other">Other (With Remark)</option>
                                     </select>
                                 </div>
                                 <div>
@@ -546,8 +558,8 @@
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">Observation (Remarks) <span class="text-red-500">*</span></label>
                             <div class="relative">
-                                <textarea id="observation-textarea" oninput="updateCharCount()" rows="3" class="w-full p-3 border border-slate-300 rounded-2xl text-base font-medium" placeholder="All Good, Etc..">All Good, Etc..</textarea>
-                                <span id="char-counter" class="absolute right-3 bottom-3 text-xs text-slate-400 font-bold">13 / 500</span>
+                                <textarea id="observation-textarea" oninput="updateCharCount()" rows="3" class="w-full p-3 border border-slate-300 rounded-2xl text-base font-medium" placeholder="Enter remarks..."></textarea>
+                                <span id="char-counter" class="absolute right-3 bottom-3 text-xs text-slate-400 font-bold">0 / 500</span>
                             </div>
                         </div>
                     </div>
@@ -625,7 +637,7 @@
             </section>
 
 
-            <!-- ================= SCREEN 5: DTR SELECTION (FULL DETAILED LIST) ================= -->
+            <!-- ================= SCREEN 5: DTR SELECTION (DROPDOWNS BLANK BY DEFAULT) ================= -->
             <section id="screen-dtr-selection" class="hidden space-y-4">
                 <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-4">
                     <div class="space-y-3">
@@ -636,22 +648,25 @@
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">Zone / DC <span class="text-red-500">*</span></label>
                             <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                <option>MISROD</option>
-                                <option>KAROND</option>
+                                <option value="">-- Select Zone/DC --</option>
+                                <option value="MISROD">MISROD</option>
+                                <option value="KAROND">KAROND</option>
                             </select>
                         </div>
 
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">Substation <span class="text-red-500">*</span></label>
                             <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                <option>MP Nagar (220/33 kV)</option>
+                                <option value="">-- Select Substation --</option>
+                                <option value="MP Nagar">MP Nagar (220/33 kV)</option>
                             </select>
                         </div>
 
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">Feeder <span class="text-red-500">*</span></label>
                             <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
-                                <option>MP Nagar Feeder - 1</option>
+                                <option value="">-- Select Feeder --</option>
+                                <option value="MP Nagar Feeder - 1">MP Nagar Feeder - 1</option>
                             </select>
                         </div>
 
@@ -727,7 +742,7 @@
             </section>
 
 
-            <!-- ================= SCREEN 6: POLE SELECTION (FULL POLE LIST) ================= -->
+            <!-- ================= SCREEN 6: POLE SELECTION ================= -->
             <section id="screen-pole-selection" class="hidden space-y-4">
                 <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
                     <div class="flex items-center gap-2 border-b pb-2 border-slate-100">
@@ -759,7 +774,6 @@
                 </div>
 
                 <div id="pole-list-container" class="space-y-3">
-                    <!-- Pole 1 Card -->
                     <div onclick="openPoleConsumerSurvey('1')" class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3 hover:border-blue-500 transition cursor-pointer">
                         <div class="flex justify-between items-center">
                             <div class="flex items-center gap-3">
@@ -777,7 +791,6 @@
                         </div>
                     </div>
 
-                    <!-- Pole 5 Card -->
                     <div onclick="openPoleConsumerSurvey('5')" class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3 hover:border-blue-500 transition cursor-pointer border-2 border-blue-600">
                         <div class="flex justify-between items-center">
                             <div class="flex items-center gap-3">
@@ -913,7 +926,7 @@
             </section>
 
 
-            <!-- ================= SCREEN 9: ADD NEW CONSUMER FORM ================= -->
+            <!-- ================= SCREEN 9: ADD NEW CONSUMER FORM (BLANK BY DEFAULT) ================= -->
             <section id="screen-add-new-consumer" class="hidden space-y-4">
                 <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-2xl text-xs text-blue-900 font-semibold flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-circle-info text-blue-600 text-base"></i>
@@ -935,11 +948,11 @@
                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wider"><i class="fa-solid fa-user mr-1"></i> Consumer Details</h4>
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">Consumer Name <span class="text-red-500">*</span></label>
-                            <input id="new-consumer-name" type="text" value="Rahul Kumar" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                            <input id="new-consumer-name" type="text" placeholder="Enter consumer name" value="" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
                         </div>
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">Address <span class="text-red-500">*</span></label>
-                            <textarea id="new-consumer-address" rows="2" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">123, Sector B, Govindpura, Bhopal - 462023</textarea>
+                            <textarea id="new-consumer-address" rows="2" placeholder="Enter complete address" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base"></textarea>
                         </div>
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">Landmark <span class="text-slate-400 font-normal">(Optional)</span></label>
@@ -947,7 +960,7 @@
                         </div>
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">Mobile No. <span class="text-slate-400 font-normal">(Optional)</span></label>
-                            <input id="new-consumer-mobile" type="text" value="9876543210" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                            <input id="new-consumer-mobile" type="text" placeholder="Enter mobile number" value="" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
                         </div>
                     </div>
 
@@ -955,13 +968,14 @@
                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wider"><i class="fa-solid fa-gauge mr-1"></i> Meter Details</h4>
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">New MSN <span class="text-red-500">*</span></label>
-                            <input id="new-consumer-msn" type="text" value="9876543210456" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                            <input id="new-consumer-msn" type="text" placeholder="Enter new MSN" value="" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
                         </div>
                         <div>
                             <label class="text-xs text-slate-700 font-bold block mb-1">Phase <span class="text-red-500">*</span></label>
                             <select id="new-consumer-phase" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
-                                <option>Single Phase</option>
-                                <option>Three Phase</option>
+                                <option value="">-- Select Phase --</option>
+                                <option value="Single Phase">Single Phase</option>
+                                <option value="Three Phase">Three Phase</option>
                             </select>
                         </div>
                     </div>
@@ -970,7 +984,7 @@
                         <label class="text-xs text-slate-700 font-bold block">Meter Photo <span class="text-red-500">(Mandatory) *</span></label>
                         <div class="border-2 border-dashed border-emerald-400 bg-emerald-50/40 rounded-2xl p-4 text-center cursor-pointer hover:bg-emerald-50">
                             <i class="fa-solid fa-camera text-emerald-600 text-2xl mb-1"></i>
-                            <p class="text-xs text-emerald-900 font-extrabold">Photo captured successfully ✓</p>
+                            <p class="text-xs text-emerald-900 font-extrabold">Tap to Capture Meter Photo</p>
                         </div>
                     </div>
 
@@ -993,11 +1007,11 @@
                     <h3 class="font-extrabold text-base text-[#00338D] border-b pb-2">Consumer Details</h3>
 
                     <div class="space-y-3 text-xs">
-                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">MSN:</span> <span id="v-msn" class="font-extrabold text-slate-900">9876543210456</span></div>
-                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Consumer Name:</span> <span id="v-name" class="font-extrabold text-slate-900">Rahul Kumar</span></div>
-                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Mobile No.:</span> <span id="v-mobile" class="font-extrabold text-slate-900">9876543210</span></div>
-                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Phase:</span> <span id="v-phase" class="font-extrabold text-slate-900">Single Phase</span></div>
-                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Address:</span> <span id="v-address" class="font-extrabold text-slate-900 text-right w-1/2">123, Sector B, Govindpura, Bhopal</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">MSN:</span> <span id="v-msn" class="font-extrabold text-slate-900">-</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Consumer Name:</span> <span id="v-name" class="font-extrabold text-slate-900">-</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Mobile No.:</span> <span id="v-mobile" class="font-extrabold text-slate-900">-</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Phase:</span> <span id="v-phase" class="font-extrabold text-slate-900">-</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Address:</span> <span id="v-address" class="font-extrabold text-slate-900 text-right w-1/2">-</span></div>
                     </div>
 
                     <button onclick="confirmNewConsumerSave()" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-black py-4 rounded-2xl text-base shadow-lg transition flex items-center justify-center gap-2">
@@ -1008,7 +1022,7 @@
             </section>
 
 
-            <!-- ================= SCREEN 11: DTR SURVEY FORM ================= -->
+            <!-- ================= SCREEN 11: DTR SURVEY FORM (DROPDOWNS BLANK BY DEFAULT) ================= -->
             <section id="screen-dtr-survey" class="hidden space-y-4">
                 <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-2xl text-xs text-blue-900 font-semibold flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-circle-info text-blue-600 text-base"></i>
@@ -1016,16 +1030,21 @@
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-5">
+                    <!-- SECTION 1: SELECT HIERARCHY -->
                     <div class="space-y-3">
                         <h3 class="font-bold text-base text-[#00338D] flex items-center gap-2 border-b pb-2 border-slate-100">
                             <i class="fa-solid fa-location-dot text-blue-600 text-lg"></i> 1. Select Hierarchy
                         </h3>
 
                         <div class="space-y-3">
-                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Region *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Bhopal</option></select></div>
-                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Circle *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>City Circle Bhopal</option></select></div>
-                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Substation *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Karond Substation</option></select></div>
-                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Feeder *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-extrabold text-base"><option>FDR001 - Karond Feeder</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Region *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Region --</option><option value="Bhopal">Bhopal</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Circle *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Circle --</option><option value="City Circle Bhopal">City Circle Bhopal</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Division *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Division --</option><option value="Bhopal City East">Bhopal City East</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Zone / DC *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Zone --</option><option value="Karond Zone">Karond Zone</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Substation *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Substation --</option><option value="Karond Substation">Karond Substation</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Feeder *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-extrabold text-base"><option value="">-- Select Feeder --</option><option value="FDR001">FDR001 - Karond Feeder</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Feeder Code</label><input type="text" value="" placeholder="Auto filled on Feeder select" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 font-bold text-base"></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Feeder Name</label><input type="text" value="" placeholder="Auto filled on Feeder select" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 font-bold text-base"></div>
 
                             <div>
                                 <div class="flex justify-between items-center mb-1">
@@ -1035,53 +1054,60 @@
                                     </button>
                                 </div>
                                 <select id="dtr-select" onchange="onDTRSelectChange()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option value="">-- Select DTR --</option>
                                     <option value="DTR100254">DTR100254 - ABC Road DTR</option>
                                     <option value="DTR100255">DTR100255 - Market Yard DTR</option>
                                     <option value="NEW_DTR">+ Add New DTR</option>
                                 </select>
                             </div>
 
-                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Code</label><input id="dtr-code-input" type="text" value="DTR100254" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base"></div>
-                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Name</label><input id="dtr-name-input" type="text" value="ABC Road DTR" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base"></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Code</label><input id="dtr-code-input" type="text" value="" placeholder="Auto filled on DTR select" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base"></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Name</label><input id="dtr-name-input" type="text" value="" placeholder="Auto filled on DTR select" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base"></div>
                         </div>
                     </div>
 
+                    <!-- SECTION 2: DTR INFORMATION WITH SMART METER YES / NO LOGIC -->
                     <div class="space-y-3 pt-2 border-t border-slate-100">
                         <h3 class="font-bold text-base text-emerald-700 flex items-center gap-2 border-b pb-2 border-slate-100">
                             <i class="fa-solid fa-bolt text-emerald-600 text-lg"></i> 2. DTR Information
                         </h3>
 
                         <div class="space-y-3">
-                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Capacity *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>100 kVA</option><option>200 kVA</option></select></div>
-                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Condition *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Normal</option><option>Defective</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Capacity *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Capacity --</option><option value="100 kVA">100 kVA</option><option value="200 kVA">200 kVA</option><option value="63 kVA">63 kVA</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Condition *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Condition --</option><option value="Normal">Normal</option><option value="Defective">Defective</option><option value="Burnt">Burnt</option></select></div>
 
                             <div>
                                 <label class="text-xs text-slate-700 font-bold block mb-1">Is Smart Meter Available? <span class="text-red-500">*</span></label>
                                 <select id="dtr-smart-meter-select" onchange="toggleDTRSmartMeterBlock()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option value="">-- Select --</option>
                                     <option value="YES">Yes</option>
                                     <option value="NO">No</option>
                                 </select>
                             </div>
 
-                            <div id="dtr-smart-meter-block" class="bg-emerald-50/50 border border-emerald-300 rounded-2xl p-3.5 space-y-3">
+                            <!-- IF SMART METER = YES BLOCK -->
+                            <div id="dtr-smart-meter-block" class="hidden bg-emerald-50/50 border border-emerald-300 rounded-2xl p-3.5 space-y-3">
                                 <div class="flex items-center gap-1.5 text-emerald-800 text-xs font-bold"><i class="fa-solid fa-circle-check text-emerald-600"></i> Smart Meter Available</div>
-                                <div><label class="text-xs text-slate-700 font-bold block mb-1">New MSN *</label><input type="text" value="SM12345678" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base"></div>
-                                <div><label class="text-xs text-slate-700 font-bold block mb-1">New Meter Make *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Secure</option><option>L&T</option></select></div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">New MSN *</label><input type="text" placeholder="Enter New MSN" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base"></div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">New Meter Make *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Make --</option><option value="Secure">Secure</option><option value="L&T">L&T</option><option value="HPL">HPL</option></select></div>
                                 <div>
                                     <label class="text-xs text-slate-700 font-bold block mb-1">External CT Ratio *</label>
                                     <select id="dtr-ct-ratio" onchange="calculateDTRMF()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-extrabold text-base">
+                                        <option value="">-- Select External CT Ratio --</option>
                                         <option value="200/5">200/5</option>
                                         <option value="100/5">100/5</option>
+                                        <option value="400/5">400/5</option>
                                     </select>
                                 </div>
-                                <div><label class="text-xs text-slate-700 font-bold block mb-1">MF (Auto)</label><input id="dtr-mf-value" type="text" value="40" readonly class="w-full bg-slate-100 p-3 border border-slate-300 rounded-2xl text-slate-900 font-black text-lg"></div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">MF (Auto)</label><input id="dtr-mf-value" type="text" value="" placeholder="Auto calculated" readonly class="w-full bg-slate-100 p-3 border border-slate-300 rounded-2xl text-slate-900 font-black text-lg"></div>
                             </div>
 
+                            <!-- IF SMART METER = NO BLOCK -->
                             <div id="dtr-old-meter-block" class="hidden bg-red-50/50 border border-red-300 rounded-2xl p-3.5 space-y-3">
                                 <div class="flex items-center gap-1.5 text-red-800 text-xs font-bold"><i class="fa-solid fa-circle-xmark text-red-600"></i> Smart Meter Not Available</div>
-                                <div><label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Number *</label><input type="text" placeholder="Enter Old Meter No." class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"></div>
-                                <div><label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Make</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Secure</option><option>L&T</option></select></div>
-                                <div><label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Condition *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Normal</option><option>Defective</option><option>Burnt</option></select></div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Number *</label><input type="text" placeholder="Enter Old Meter No." class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base"></div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Make</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Make --</option><option value="Secure">Secure</option><option value="L&T">L&T</option></select></div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Condition *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option value="">-- Select Condition --</option><option value="Normal">Normal</option><option value="Defective">Defective</option><option value="Burnt">Burnt</option></select></div>
                             </div>
                         </div>
                     </div>
@@ -1142,7 +1168,7 @@
 
                 <div class="space-y-2">
                     <label class="text-xs font-bold text-slate-700 block">Enter Number *</label>
-                    <input id="modal-search-val" type="text" placeholder="Type here..." value="PH00012345" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                    <input id="modal-search-val" type="text" placeholder="Type here..." value="" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
                     <p class="text-[10px] text-slate-400">Type 'PH00012345' for Found or anything else for Not Found Demo.</p>
                 </div>
 
@@ -1235,6 +1261,35 @@
                             <div><p class="font-extrabold text-red-900 text-xs">Cancel</p><p class="text-[10px] text-slate-500">Go back to previous screen</p></div>
                         </div>
                         <i class="fa-solid fa-chevron-right text-red-600 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= MODAL: DTR SURVEY SUBMITTED SUCCESS POPUP ================= -->
+        <div id="dtr-success-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl relative border border-slate-100">
+                
+                <button onclick="openFinishDTRModalFromDTRSuccess()" class="absolute top-3.5 right-3.5 bg-blue-50 text-[#00338D] border border-blue-200 text-[11px] font-extrabold px-3 py-1.5 rounded-xl hover:bg-blue-100 transition shadow-sm">
+                    <i class="fa-solid fa-flag mr-1"></i> Finish Feeder
+                </button>
+
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-4xl font-bold border-2 border-emerald-400 shadow-sm mt-2">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                
+                <div>
+                    <h3 class="font-black text-slate-900 text-xl">DTR Submitted!</h3>
+                    <p class="text-xs text-slate-500 mt-1 font-medium">Select your next action below.</p>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                    <button onclick="actionNextDTR()" class="w-full bg-[#00a86b] hover:bg-emerald-700 text-white font-black py-4 rounded-2xl text-base shadow-md">
+                        Next DTR
+                    </button>
+                    <button onclick="actionGoToDashboardFromDTR()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-4 rounded-2xl text-base border border-slate-200">
+                        Go to Dashboard
                     </button>
                 </div>
             </div>
@@ -1513,6 +1568,27 @@
             else showScreen('screen-dashboard');
         }
 
+        // Dynamic Substation / Feeder Auto-Fill Logic
+        function onFeederSubstationChange() {
+            const val = document.getElementById('feeder-substation').value;
+            const codeInput = document.getElementById('feeder-substation-code');
+            if (val === 'CHARGAON') {
+                codeInput.value = "20205010204";
+            } else {
+                codeInput.value = "";
+            }
+        }
+
+        function onFeederNameChange() {
+            const val = document.getElementById('feeder-name').value;
+            const codeInput = document.getElementById('feeder-code-input');
+            if (val === 'NAYAGAONPUMP') {
+                codeInput.value = "2020501020405";
+            } else {
+                codeInput.value = "";
+            }
+        }
+
         // Feeder Form Dynamic Functions
         function toggleCTPTReason() {
             const val = document.getElementById('ctpt-available').value;
@@ -1535,7 +1611,7 @@
         function calculateMF() {
             const ratio = document.getElementById('me-ct-ratio').value;
             const mfMap = { '100/5': '2000', '150/5': '3000', '200/5': '4000', '300/5': '6000' };
-            document.getElementById('mf-value').value = mfMap[ratio] || '2000';
+            document.getElementById('mf-value').value = mfMap[ratio] || '';
         }
 
         function toggleMeterDetails(val) {
@@ -1545,7 +1621,7 @@
             if (val === 'YES') {
                 yesBlock.classList.remove('hidden');
                 noBlock.classList.add('hidden');
-            } else {
+            } else if (val === 'NO') {
                 yesBlock.classList.add('hidden');
                 noBlock.classList.remove('hidden');
             }
@@ -1599,6 +1675,11 @@
                 codeInput.setAttribute('readonly', 'true');
                 nameInput.value = "Market Yard DTR";
                 nameInput.setAttribute('readonly', 'true');
+            } else {
+                codeInput.value = "";
+                codeInput.placeholder = "Auto filled on DTR select";
+                nameInput.value = "";
+                nameInput.placeholder = "Auto filled on DTR select";
             }
         }
 
@@ -1607,16 +1688,19 @@
             if (val === 'YES') {
                 document.getElementById('dtr-smart-meter-block').classList.remove('hidden');
                 document.getElementById('dtr-old-meter-block').classList.add('hidden');
-            } else {
+            } else if (val === 'NO') {
                 document.getElementById('dtr-smart-meter-block').classList.add('hidden');
                 document.getElementById('dtr-old-meter-block').classList.remove('hidden');
+            } else {
+                document.getElementById('dtr-smart-meter-block').classList.add('hidden');
+                document.getElementById('dtr-old-meter-block').classList.add('hidden');
             }
         }
 
         function calculateDTRMF() {
             const ratio = document.getElementById('dtr-ct-ratio').value;
             const mfMap = { '200/5': '40', '100/5': '20', '400/5': '80' };
-            document.getElementById('dtr-mf-value').value = mfMap[ratio] || '40';
+            document.getElementById('dtr-mf-value').value = mfMap[ratio] || '';
         }
 
         function openPoleConsumerSurvey(poleNo) {
@@ -1626,6 +1710,7 @@
 
         function openSearchInputModal(type) {
             document.getElementById('search-modal-title').innerText = type;
+            document.getElementById('modal-search-val').value = "";
             document.getElementById('search-input-modal').classList.remove('hidden');
         }
 
@@ -1635,7 +1720,7 @@
             if (val === 'PH00012345') {
                 document.getElementById('master-found-modal').classList.remove('hidden');
             } else {
-                document.getElementById('searched-msn-display').innerText = val;
+                document.getElementById('searched-msn-display').innerText = val || "Not Entered";
                 document.getElementById('consumer-not-found-modal').classList.remove('hidden');
             }
         }
@@ -1655,18 +1740,18 @@
         }
 
         function proceedToVerifyNewConsumer() {
-            document.getElementById('v-name').innerText = document.getElementById('new-consumer-name').value;
-            document.getElementById('v-address').innerText = document.getElementById('new-consumer-address').value;
-            document.getElementById('v-mobile').innerText = document.getElementById('new-consumer-mobile').value;
-            document.getElementById('v-msn').innerText = document.getElementById('new-consumer-msn').value;
-            document.getElementById('v-phase').innerText = document.getElementById('new-consumer-phase').value;
+            document.getElementById('v-name').innerText = document.getElementById('new-consumer-name').value || "-";
+            document.getElementById('v-address').innerText = document.getElementById('new-consumer-address').value || "-";
+            document.getElementById('v-mobile').innerText = document.getElementById('new-consumer-mobile').value || "-";
+            document.getElementById('v-msn').innerText = document.getElementById('new-consumer-msn').value || "-";
+            document.getElementById('v-phase').innerText = document.getElementById('new-consumer-phase').value || "-";
 
             showScreen('screen-verify-new-consumer');
         }
 
         function confirmNewConsumerSave() {
             document.getElementById('consumer-success-title').innerText = "New Consumer Added Successfully!";
-            document.getElementById('success-msn-val').innerText = document.getElementById('new-consumer-msn').value;
+            document.getElementById('success-msn-val').innerText = document.getElementById('new-consumer-msn').value || "NEW_MSN";
             document.getElementById('save-next-modal').classList.remove('hidden');
         }
 
@@ -1681,9 +1766,13 @@
             document.getElementById('save-next-modal').classList.remove('hidden');
         }
 
-        // FIX: Finish DTR click handler without freeze
         function openFinishDTRModal() {
             closeModal('save-next-modal');
+            document.getElementById('finish-dtr-survey-modal').classList.remove('hidden');
+        }
+
+        function openFinishDTRModalFromDTRSuccess() {
+            closeModal('dtr-success-modal');
             document.getElementById('finish-dtr-survey-modal').classList.remove('hidden');
         }
 
@@ -1719,15 +1808,26 @@
                 document.getElementById('success-msn-val').innerText = "PH00012345";
                 document.getElementById('save-next-modal').classList.remove('hidden');
             } else if (currentAction === 'dtr') {
-                showToast("DTR Details Submitted for Approval!");
-                setTimeout(() => showScreen('screen-dashboard'), 1500);
+                document.getElementById('dtr-success-modal').classList.remove('hidden');
             } else if (currentAction === 'sld_upload') {
-                showToast("DTR Status: Pending for Manager Approval");
+                showToast("Feeder Status: Pending for Manager Approval");
                 setTimeout(() => showScreen('screen-dashboard'), 1800);
             } else if (currentAction === 'sld_skip') {
-                showToast("DTR Status: SLD Upload Pending");
+                showToast("Feeder Status: SLD Upload Pending");
                 setTimeout(() => showScreen('screen-dashboard'), 1800);
             }
+        }
+
+        function actionNextDTR() {
+            closeModal('dtr-success-modal');
+            handleAddNewDTR();
+            showScreen('screen-dtr-survey');
+            showToast("Ready for Next DTR under same Feeder!");
+        }
+
+        function actionGoToDashboardFromDTR() {
+            closeModal('dtr-success-modal');
+            showScreen('screen-dashboard');
         }
 
         function actionNextConsumer() {
