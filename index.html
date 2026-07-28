@@ -1,0 +1,1806 @@
+``html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEAS - Smart Energy Audit System</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        select, input, textarea {
+            font-size: 16px !important;
+            font-weight: 600 !important;
+        }
+        select option {
+            font-size: 16px !important;
+            padding: 10px !important;
+            font-weight: 600 !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 flex justify-center items-center min-h-screen p-0 md:p-4">
+
+    <!-- Mobile Frame Container -->
+    <div class="w-full max-w-md bg-slate-100 min-h-screen md:min-h-[850px] md:max-h-[920px] md:rounded-3xl shadow-2xl flex flex-col overflow-hidden relative border border-slate-300">
+
+        <!-- Top Header Bar -->
+        <header id="main-header" class="hidden bg-[#00338D] text-white p-4 flex justify-between items-center shadow-md z-10">
+            <div class="flex items-center gap-3">
+                <button id="back-btn" onclick="goBackHandler()" class="text-white hover:bg-blue-900 p-1 rounded-full transition">
+                    <i class="fa-solid fa-arrow-left text-lg"></i>
+                </button>
+                <div>
+                    <h1 id="header-title" class="font-bold text-lg leading-tight">SEAS Audit</h1>
+                    <p id="header-subtitle" class="text-xs text-blue-200">MPMKVVCL Portal</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <i class="fa-solid fa-bell text-lg cursor-pointer"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span>
+                </div>
+                <i class="fa-solid fa-bars text-lg cursor-pointer"></i>
+            </div>
+        </header>
+
+        <!-- Dynamic Screen Content Area -->
+        <main id="main-content" class="flex-1 overflow-y-auto p-4 space-y-4 pb-12">
+
+            <!-- ================= SCREEN 0: LOGIN PAGE ================= -->
+            <section id="screen-login" class="flex flex-col justify-between min-h-[750px] py-6 px-2">
+                <div class="text-center space-y-3 pt-4">
+                    <div class="w-24 h-24 bg-white border-2 border-slate-200 rounded-full flex items-center justify-center mx-auto shadow-md">
+                        <div class="text-center">
+                            <i class="fa-solid fa-bolt text-red-600 text-3xl"></i>
+                            <p class="text-[9px] font-black text-slate-800 leading-tight mt-0.5">MPMKVVCL</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h1 class="text-2xl font-black text-[#00338D] tracking-wide">SEAS</h1>
+                        <p class="text-xs font-bold text-slate-600 uppercase tracking-wider">Smart Energy Audit System</p>
+                        <p class="text-[11px] font-semibold text-blue-600 mt-1">DTR → CONSUMER AUDIT</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                    <div>
+                        <label class="text-xs text-slate-600 font-bold block mb-1">Login ID</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-blue-600 text-base"></i>
+                            <input type="text" value="Ins_Atul3656" class="w-full pl-10 pr-3 py-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-slate-600 font-bold block mb-1">Password</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-blue-600 text-base"></i>
+                            <input type="password" value="••••••••" class="w-full pl-10 pr-10 py-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                            <i class="fa-regular fa-eye-slash absolute right-3.5 top-3.5 text-slate-400 text-base cursor-pointer"></i>
+                        </div>
+                    </div>
+
+                    <div class="text-right">
+                        <a href="#" class="text-xs text-blue-700 font-bold hover:underline">Forgot Password?</a>
+                    </div>
+
+                    <button onclick="performLogin()" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-extrabold py-3.5 rounded-2xl text-base shadow-lg transition">
+                        LOGIN
+                    </button>
+                </div>
+
+                <div class="text-center space-y-4 pt-2">
+                    <p class="text-xs text-slate-400 font-medium">or continue with</p>
+                    <button onclick="performLogin()" class="mx-auto flex items-center justify-center gap-2 bg-white border border-slate-300 hover:bg-slate-50 px-5 py-2.5 rounded-full shadow-sm">
+                        <i class="fa-solid fa-fingerprint text-blue-700 text-xl"></i>
+                        <span class="text-xs font-bold text-slate-700">Login with Biometrics</span>
+                    </button>
+                    <p class="text-[11px] text-slate-400 font-semibold">Version 1.0.0</p>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 1: DASHBOARD ================= -->
+            <section id="screen-dashboard" class="hidden space-y-4">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex justify-between items-center shadow-sm">
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">Welcome,</p>
+                        <h2 class="text-lg font-extrabold text-[#00338D]">Surveyor Anuj</h2>
+                        <p class="text-xs text-slate-600 font-medium mt-0.5">Zone: Bhopal | DC: Misrod</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-700 font-bold text-2xl shadow-inner">
+                        👷‍♂️
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="showScreen('screen-feeder-dtr-module')" class="bg-blue-50/70 border border-blue-200 p-3.5 rounded-2xl text-left hover:bg-blue-100 transition shadow-sm flex flex-col justify-between h-40">
+                        <div class="text-[#00338D] text-3xl"><i class="fa-solid fa-tower-cell"></i></div>
+                        <div>
+                            <h3 class="font-bold text-[#00338D] text-xs">FEEDER</h3>
+                            <p class="text-[11px] font-bold text-blue-700">→ DTR AUDIT</p>
+                            <p class="text-[10px] text-slate-500 leading-tight mt-1">Verify Feeder, SLD and DTR Mapping</p>
+                        </div>
+                        <div class="self-end bg-[#00338D] text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </button>
+
+                    <button onclick="showScreen('screen-dtr-consumer-module')" class="bg-emerald-50/70 border border-emerald-200 p-3.5 rounded-2xl text-left hover:bg-emerald-100 transition shadow-sm flex flex-col justify-between h-40">
+                        <div class="text-emerald-600 text-3xl"><i class="fa-solid fa-bolt"></i></div>
+                        <div>
+                            <h3 class="font-bold text-emerald-900 text-xs">DTR</h3>
+                            <p class="text-[11px] font-bold text-emerald-700">→ CONSUMER AUDIT</p>
+                            <p class="text-[10px] text-slate-500 leading-tight mt-1">Survey Consumers, Verify & Update</p>
+                        </div>
+                        <div class="self-end bg-emerald-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </button>
+
+                    <button class="bg-purple-50/70 border border-purple-200 p-3.5 rounded-2xl text-left hover:bg-purple-100 transition shadow-sm flex flex-col justify-between h-40">
+                        <div class="text-purple-600 text-3xl"><i class="fa-solid fa-chart-line"></i></div>
+                        <div>
+                            <h3 class="font-bold text-purple-900 text-xs">EA STATUS</h3>
+                            <p class="text-[10px] text-slate-500 leading-tight mt-1">View Energy Audit Analysis and Loss</p>
+                        </div>
+                        <div class="self-end bg-purple-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </button>
+
+                    <button class="bg-amber-50/70 border border-amber-200 p-3.5 rounded-2xl text-left hover:bg-amber-100 transition shadow-sm flex flex-col justify-between h-40">
+                        <div class="text-amber-600 text-3xl"><i class="fa-solid fa-chart-column"></i></div>
+                        <div>
+                            <h3 class="font-bold text-amber-900 text-xs">MY PROGRESS</h3>
+                            <p class="text-[10px] text-slate-500 leading-tight mt-1">Check Your Survey Progress & Performance</p>
+                        </div>
+                        <div class="self-end bg-amber-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex justify-around text-center">
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">Assigned DTRs</p>
+                        <p class="text-2xl font-extrabold text-[#00338D]">48</p>
+                    </div>
+                    <div class="border-r border-slate-200"></div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">Completed DTRs</p>
+                        <p class="text-2xl font-extrabold text-emerald-600">12</p>
+                    </div>
+                    <div class="border-r border-slate-200"></div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">Consumers Surveyed</p>
+                        <p class="text-2xl font-extrabold text-purple-600">326</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 2: FEEDER TO DTR AUDIT MODULE LANDING PAGE ================= -->
+            <section id="screen-feeder-dtr-module" class="hidden space-y-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800">Welcome, Anuj Rathour</h2>
+                    <p class="text-xs text-slate-500 font-medium">Please select an option to continue</p>
+                </div>
+
+                <!-- Option 1: Feeder Survey -->
+                <button onclick="showScreen('screen-feeder-survey')" class="w-full bg-white border border-emerald-300 hover:border-emerald-500 p-4 rounded-3xl shadow-sm text-left flex items-center justify-between group transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl border border-emerald-200">
+                            <i class="fa-solid fa-tower-cell"></i>
+                        </div>
+                        <div class="space-y-0.5">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-md">1</span>
+                            <h3 class="font-extrabold text-slate-800 text-base">Feeder Survey</h3>
+                            <p class="text-xs text-slate-500 leading-tight">Start a new feeder survey. Verify feeder details, SLD and DTR mapping.</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-emerald-600 transition"></i>
+                </button>
+
+                <!-- Option 2: Continue Feeder Survey -->
+                <button class="w-full bg-white border border-blue-200 hover:border-blue-400 p-4 rounded-3xl shadow-sm text-left flex items-center justify-between group transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl border border-blue-200">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <div class="space-y-0.5">
+                            <span class="bg-blue-100 text-blue-800 text-[10px] font-black px-2 py-0.5 rounded-md">2</span>
+                            <h3 class="font-extrabold text-slate-800 text-base">Continue Feeder Survey</h3>
+                            <p class="text-xs text-slate-500 leading-tight">Resume an incomplete feeder survey saved as draft or previously started.</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-blue-600 transition"></i>
+                </button>
+
+                <!-- Option 3: Feeder Survey Status -->
+                <button class="w-full bg-white border border-purple-200 hover:border-purple-400 p-4 rounded-3xl shadow-sm text-left flex items-center justify-between group transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center text-2xl border border-purple-200">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div class="space-y-0.5">
+                            <span class="bg-purple-100 text-purple-800 text-[10px] font-black px-2 py-0.5 rounded-md">3</span>
+                            <h3 class="font-extrabold text-slate-800 text-base">Feeder Survey Status</h3>
+                            <p class="text-xs text-slate-500 leading-tight">Track the status of submitted feeder surveys.</p>
+                            
+                            <div class="flex flex-wrap gap-1.5 pt-1.5">
+                                <span class="bg-amber-100 text-amber-800 text-[9px] font-bold px-2 py-0.5 rounded-full border border-amber-200"><i class="fa-regular fa-clock mr-0.5"></i> Pending for Approval</span>
+                                <span class="bg-red-100 text-red-800 text-[9px] font-bold px-2 py-0.5 rounded-full border border-red-200"><i class="fa-regular fa-circle-xmark mr-0.5"></i> Rejected</span>
+                                <span class="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded-full border border-emerald-200"><i class="fa-regular fa-circle-check mr-0.5"></i> Approved</span>
+                                <span class="bg-blue-100 text-blue-800 text-[9px] font-bold px-2 py-0.5 rounded-full border border-blue-200"><i class="fa-solid fa-flag mr-0.5"></i> Completed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-purple-600 transition"></i>
+                </button>
+
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-2xl text-xs text-blue-900 font-semibold flex items-start gap-2 shadow-sm">
+                    <i class="fa-solid fa-circle-info text-blue-600 text-base mt-0.5"></i>
+                    <div>
+                        <p class="font-bold">Note</p>
+                        <p class="text-slate-600 font-medium">Complete all required steps in the survey carefully. Submitted surveys cannot be edited.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 3: FEEDER SURVEY FORM (100% COMPLETE & UNTRUNCATED) ================= -->
+            <section id="screen-feeder-survey" class="hidden space-y-4">
+                <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-5">
+
+                    <!-- 1. Auto Fetch Section -->
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-base text-[#00338D] flex items-center gap-2 border-b pb-2 border-slate-100">
+                            <i class="fa-regular fa-clock text-blue-600 text-lg"></i> Auto Fetch <span class="text-slate-400 font-normal text-xs">(Read Only)</span>
+                        </h3>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Survey Date & Time</label>
+                                <input type="text" value="01-Jun-2026 16:51:28" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 text-base">
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Surveyor</label>
+                                <input type="text" value="Ins_Atul3656" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 text-base">
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Latitude</label>
+                                <input type="text" value="22.9000116" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 text-base">
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Longitude</label>
+                                <input type="text" value="78.7907911" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 text-base">
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">GPS Accuracy</label>
+                                <input type="text" value="64.09999847 m" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 text-base">
+                            </div>
+
+                            <div>
+                                <button class="w-full bg-white border-2 border-blue-600 text-blue-700 p-3 rounded-2xl font-extrabold text-sm hover:bg-blue-50 transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-location-dot text-blue-600 text-base"></i> Refresh GPS
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Selection Hierarchy Section -->
+                    <div class="space-y-3 pt-2 border-t border-slate-100">
+                        <h3 class="font-bold text-base text-[#00338D] flex items-center gap-2 border-b pb-2 border-slate-100">
+                            <i class="fa-solid fa-location-dot text-blue-600 text-lg"></i> Selection Hierarchy
+                        </h3>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Region <span class="text-red-500">*</span></label>
+                                <select id="feeder-region" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option>Bhopal</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Circle <span class="text-red-500">*</span></label>
+                                <select id="feeder-circle" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option>Narmadapuram (O&M)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Division <span class="text-red-500">*</span></label>
+                                <select id="feeder-division" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option>Sohagpur</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Zone / DC <span class="text-red-500">*</span></label>
+                                <select id="feeder-zone" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option>Sohagpur R</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Substation Name <span class="text-red-500">*</span></label>
+                                <select id="feeder-substation" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option>CHARGAON</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Substation Code <span class="text-red-500">*</span></label>
+                                <input type="text" value="20205010204" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 font-bold text-base">
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Feeder Name <span class="text-red-500">*</span></label>
+                                <select id="feeder-name" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option>NAYAGAONPUMP (2020501020405)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Feeder Code <span class="text-red-500">*</span></label>
+                                <input type="text" value="2020501020405" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-700 font-bold text-base">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Field Verification Section -->
+                    <div class="space-y-3 pt-2 border-t border-slate-100">
+                        <h3 class="font-bold text-base text-emerald-700 flex items-center gap-2 border-b pb-2 border-slate-100">
+                            <i class="fa-solid fa-bolt text-emerald-600 text-lg"></i> Field Verification
+                        </h3>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Feeder Voltage <span class="text-red-500">*</span></label>
+                                <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option>11 KV</option>
+                                    <option>33 KV</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Metering Type <span class="text-red-500">*</span></label>
+                                <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option>Input Feeder</option>
+                                    <option>Output Feeder</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">CT/PT Available <span class="text-red-500">*</span></label>
+                                <select id="ctpt-available" onchange="toggleCTPTReason()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option value="YES">Yes</option>
+                                    <option value="NO">NO</option>
+                                </select>
+                            </div>
+
+                            <div id="ctpt-reason-box" class="opacity-50">
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Reason <span class="text-slate-400 font-normal">(If CT/PT Available = No)</span></label>
+                                <select id="ctpt-reason-select" disabled class="w-full p-3 border border-slate-300 rounded-2xl bg-slate-50 text-slate-900 font-bold text-base">
+                                    <option>Select Reason</option>
+                                    <option>CT Missing</option>
+                                    <option>CT Damaged</option>
+                                    <option>PT Missing</option>
+                                    <option>Other (With Remark)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">ME PT Ratio <span class="text-slate-400 font-normal">(Not editable)</span></label>
+                                <input type="text" value="11 kV / 110V" readonly class="w-full bg-slate-100 p-3 border border-slate-300 rounded-2xl text-slate-600 font-bold text-base">
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">ME CT Ratio <span class="text-red-500">*</span></label>
+                                <select id="me-ct-ratio" onchange="calculateMF()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option value="100/5">100/5</option>
+                                    <option value="150/5">150/5</option>
+                                    <option value="200/5">200/5</option>
+                                    <option value="300/5">300/5</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">MF <span class="text-slate-400 font-normal">(Auto Calculated)</span></label>
+                                <input id="mf-value" type="text" value="2000" readonly class="w-full bg-slate-100 p-3 border border-slate-300 rounded-2xl text-emerald-800 font-black text-lg">
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">CT/PT Panel Photo <span class="text-slate-400 font-normal">(Mandatory)</span> <span class="text-red-500">*</span></label>
+                                <div class="border-2 border-dashed border-emerald-400 bg-emerald-50/50 rounded-2xl p-4 text-center cursor-pointer hover:bg-emerald-50">
+                                    <i class="fa-solid fa-camera text-emerald-600 text-2xl mb-1"></i>
+                                    <p class="text-sm text-emerald-800 font-extrabold">Capture Photo</p>
+                                    <p class="text-xs text-slate-500">Retake / OK</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">ME Installed <span class="text-red-500">*</span></label>
+                                <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option>Yes</option>
+                                    <option>NO</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">ME Working <span class="text-red-500">*</span></label>
+                                <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                    <option>Working</option>
+                                    <option>Not Working</option>
+                                    <option>Communication Issue</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Feeder Overall Photo <span class="text-slate-400 font-normal">(Mandatory)</span> <span class="text-red-500">*</span></label>
+                                <div class="border-2 border-dashed border-emerald-400 bg-emerald-50/50 rounded-2xl p-4 text-center cursor-pointer hover:bg-emerald-50">
+                                    <i class="fa-solid fa-camera text-emerald-600 text-2xl mb-1"></i>
+                                    <p class="text-sm text-emerald-800 font-extrabold">Capture Photo</p>
+                                    <p class="text-xs text-slate-500">Retake / OK</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Meter Details Section -->
+                    <div class="space-y-3 pt-2 border-t border-slate-100">
+                        <h3 class="font-bold text-base text-purple-800 flex items-center gap-2 border-b pb-2 border-slate-100">
+                            <i class="fa-solid fa-gauge text-purple-600 text-lg"></i> Meter Details
+                        </h3>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">New Smart Meter Installed <span class="text-red-500">*</span></label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <label id="smart-meter-yes-btn" class="flex items-center justify-center gap-2 border-2 border-purple-600 bg-purple-50/60 p-3 rounded-2xl cursor-pointer font-bold text-purple-900 text-base">
+                                        <input type="radio" name="smart_meter" value="YES" checked onchange="toggleMeterDetails('YES')" class="w-4 h-4 accent-purple-600">
+                                        <span>Yes</span>
+                                    </label>
+                                    <label id="smart-meter-no-btn" class="flex items-center justify-center gap-2 border border-slate-300 bg-white p-3 rounded-2xl cursor-pointer font-medium text-slate-700 text-base">
+                                        <input type="radio" name="smart_meter" value="NO" onchange="toggleMeterDetails('NO')" class="w-4 h-4 accent-purple-600">
+                                        <span>No</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- IF YES BLOCK -->
+                            <div id="if-yes-meter-block" class="space-y-3 border-t pt-3 border-slate-100">
+                                <p class="text-xs text-purple-800 font-extrabold uppercase tracking-wider">If Yes</p>
+                                <div>
+                                    <label class="text-xs text-slate-700 font-bold block mb-1">New Meter Number <span class="text-red-500">*</span></label>
+                                    <input type="text" value="PS01083833" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-700 font-bold block mb-1">New Meter Make <span class="text-red-500">*</span></label>
+                                    <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                        <option>L&T</option>
+                                        <option>HPL</option>
+                                        <option>Linkwell</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-700 font-bold block mb-1">Meter Photograph <span class="text-slate-400 font-normal">(Mandatory)</span> <span class="text-red-500">*</span></label>
+                                    <div class="border-2 border-dashed border-purple-400 bg-purple-50/50 rounded-2xl p-4 text-center cursor-pointer hover:bg-purple-50">
+                                        <i class="fa-solid fa-camera text-purple-600 text-2xl mb-1"></i>
+                                        <p class="text-sm text-purple-800 font-extrabold">Capture Photo</p>
+                                        <p class="text-xs text-slate-500">Retake / OK</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- IF NO BLOCK -->
+                            <div id="if-no-meter-block" class="hidden space-y-3 border-t pt-3 border-slate-100">
+                                <p class="text-xs text-red-600 font-extrabold uppercase tracking-wider">If No</p>
+                                <div>
+                                    <label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Number <span class="text-red-500">*</span></label>
+                                    <input type="text" value="AXS123456" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Make</label>
+                                    <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                        <option>Secure</option>
+                                        <option>L&T</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Condition <span class="text-red-500">*</span></label>
+                                    <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                        <option>Normal</option>
+                                        <option>Defective</option>
+                                        <option>Brunt</option>
+                                        <option>Other (With Remark)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-700 font-bold block mb-1">Meter Photo <span class="text-slate-400 font-normal">(Mandatory)</span> <span class="text-red-500">*</span></label>
+                                    <div class="border-2 border-dashed border-purple-400 bg-purple-50/50 rounded-2xl p-4 text-center cursor-pointer hover:bg-purple-50">
+                                        <i class="fa-solid fa-camera text-purple-600 text-2xl mb-1"></i>
+                                        <p class="text-sm text-purple-800 font-extrabold">Capture Photo</p>
+                                        <p class="text-xs text-slate-500">Retake / OK</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Observation Section -->
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <h3 class="font-bold text-base text-amber-800 flex items-center gap-2 border-b pb-2 border-slate-100">
+                            <i class="fa-regular fa-clipboard text-amber-600 text-lg"></i> Observation
+                        </h3>
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">Observation (Remarks) <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <textarea id="observation-textarea" oninput="updateCharCount()" rows="3" class="w-full p-3 border border-slate-300 rounded-2xl text-base font-medium" placeholder="All Good, Etc..">All Good, Etc..</textarea>
+                                <span id="char-counter" class="absolute right-3 bottom-3 text-xs text-slate-400 font-bold">13 / 500</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        <button onclick="openConfirmModal('feeder')" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-bold p-3.5 rounded-2xl text-base flex items-center justify-center gap-2 shadow-lg transition">
+                            <span>Submit Feeder Details</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="resetFeederForm()" class="w-full bg-slate-50 border border-slate-300 text-slate-700 font-bold p-2.5 rounded-2xl text-xs flex items-center justify-center gap-1.5 hover:bg-slate-100">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Form
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 4: DTR TO CONSUMER LANDING PAGE ================= -->
+            <section id="screen-dtr-consumer-module" class="hidden space-y-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800">Welcome, Anuj Rathour</h2>
+                    <p class="text-xs text-slate-500 font-medium">Please select an option to continue</p>
+                </div>
+
+                <button onclick="showScreen('screen-dtr-selection')" class="w-full bg-white border border-emerald-300 hover:border-emerald-500 p-4 rounded-3xl shadow-sm text-left flex items-center justify-between group transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl border border-emerald-200">
+                            <i class="fa-solid fa-users-rectangle"></i>
+                        </div>
+                        <div class="space-y-0.5">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-md">1</span>
+                            <h3 class="font-extrabold text-slate-800 text-base">Consumer Survey</h3>
+                            <p class="text-xs text-slate-500 leading-tight">Survey consumers of approved DTRs, verify consumer details & meter photos.</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-emerald-600 transition"></i>
+                </button>
+
+                <button onclick="showScreen('screen-dtr-survey')" class="w-full bg-white border border-blue-200 hover:border-blue-400 p-4 rounded-3xl shadow-sm text-left flex items-center justify-between group transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl border border-blue-200">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div class="space-y-0.5">
+                            <span class="bg-blue-100 text-blue-800 text-[10px] font-black px-2 py-0.5 rounded-md">2</span>
+                            <h3 class="font-extrabold text-slate-800 text-base">DTR Survey</h3>
+                            <p class="text-xs text-slate-500 leading-tight">Verify DTR details, Smart Meter info & submit for Manager Approval.</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-blue-600 transition"></i>
+                </button>
+
+                <button class="w-full bg-white border border-purple-200 hover:border-purple-400 p-4 rounded-3xl shadow-sm text-left flex items-center justify-between group transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center text-2xl border border-purple-200">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div class="space-y-0.5">
+                            <span class="bg-purple-100 text-purple-800 text-[10px] font-black px-2 py-0.5 rounded-md">3</span>
+                            <h3 class="font-extrabold text-slate-800 text-base">DTR Survey Status</h3>
+                            <p class="text-xs text-slate-500 leading-tight">View status of submitted DTR surveys (Pending, Approved, Rejected).</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-purple-600 transition"></i>
+                </button>
+
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-2xl text-xs text-blue-900 font-semibold flex items-start gap-2 shadow-sm">
+                    <i class="fa-solid fa-circle-info text-blue-600 text-base mt-0.5"></i>
+                    <div>
+                        <p class="font-bold">Note</p>
+                        <p class="text-slate-600 font-medium">Please complete the Consumer Survey first, then DTR Survey, and track status in DTR Survey Status.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 5: DTR SELECTION (FULL DETAILED LIST) ================= -->
+            <section id="screen-dtr-selection" class="hidden space-y-4">
+                <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-4">
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-base text-[#00338D] border-b pb-2 border-slate-100 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-blue-600"></i> Filters & DTR Search
+                        </h3>
+
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">Zone / DC <span class="text-red-500">*</span></label>
+                            <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                <option>MISROD</option>
+                                <option>KAROND</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">Substation <span class="text-red-500">*</span></label>
+                            <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                <option>MP Nagar (220/33 kV)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">Feeder <span class="text-red-500">*</span></label>
+                            <select class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                <option>MP Nagar Feeder - 1</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">DTR Search</label>
+                            <input type="text" placeholder="Search by DTR Code / Name" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <h3 class="font-extrabold text-sm text-slate-800">DTR LIST <span class="text-xs font-bold text-blue-600">(Total: 24)</span></h3>
+
+                        <div class="space-y-2">
+                            <label class="block p-3 rounded-2xl border-2 border-blue-600 bg-blue-50/50 cursor-pointer shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="dtr_select_radio" checked class="w-4 h-4 accent-blue-700">
+                                        <div>
+                                            <p class="font-extrabold text-slate-900 text-sm">3044880232 - CV Raman DTR</p>
+                                            <p class="text-xs text-slate-500 font-semibold">Capacity: 400 kVA</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full">ACTIVE</span>
+                                </div>
+                            </label>
+
+                            <label class="block p-3 rounded-2xl border border-slate-200 bg-white cursor-pointer hover:bg-slate-50">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="dtr_select_radio" class="w-4 h-4 accent-blue-700">
+                                        <div>
+                                            <p class="font-bold text-slate-800 text-sm">3044880786 - MRF Tyre DTR</p>
+                                            <p class="text-xs text-slate-500 font-medium">Capacity: 250 kVA</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full">ACTIVE</span>
+                                </div>
+                            </label>
+
+                            <label class="block p-3 rounded-2xl border border-slate-200 bg-white cursor-pointer hover:bg-slate-50">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="dtr_select_radio" class="w-4 h-4 accent-blue-700">
+                                        <div>
+                                            <p class="font-bold text-slate-800 text-sm">3044880784 - Sabji Mandi DTR</p>
+                                            <p class="text-xs text-slate-500 font-medium">Capacity: 315 kVA</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full">ACTIVE</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-3.5 space-y-3 shadow-sm">
+                        <h4 class="font-extrabold text-xs text-[#00338D] uppercase tracking-wider">SELECTED DTR DETAILS</h4>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div><p class="text-[10px] text-slate-500 font-medium">DTR Code</p><p class="font-extrabold text-slate-800">3044880232</p></div>
+                            <div><p class="text-[10px] text-slate-500 font-medium">DTR Name</p><p class="font-extrabold text-slate-800">CV Raman DTR</p></div>
+                            <div><p class="text-[10px] text-slate-500 font-medium">Capacity (kVA)</p><p class="font-bold text-slate-800">400</p></div>
+                            <div><p class="text-[10px] text-slate-500 font-medium">CT Ratio</p><p class="font-bold text-slate-800">400/5</p></div>
+                            <div><p class="text-[10px] text-slate-500 font-medium">MF</p><p class="font-bold text-emerald-700">80</p></div>
+                            <div><p class="text-[10px] text-slate-500 font-medium">Status</p><p class="font-bold text-emerald-700">Active</p></div>
+                        </div>
+                        <button class="w-full bg-[#00338D] text-white py-2 rounded-xl text-xs font-bold shadow-sm">View Photo</button>
+                    </div>
+
+                    <button onclick="showScreen('screen-pole-selection')" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-black py-4 rounded-2xl text-base shadow-lg transition flex items-center justify-center gap-2">
+                        <span>NEXT</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 6: POLE SELECTION (FULL POLE LIST) ================= -->
+            <section id="screen-pole-selection" class="hidden space-y-4">
+                <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-center gap-2 border-b pb-2 border-slate-100">
+                        <i class="fa-solid fa-tower-observation text-blue-600 text-lg"></i>
+                        <h3 class="font-extrabold text-sm text-[#00338D]">Selected DTR Details</h3>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="space-y-1">
+                            <p><span class="text-slate-500 font-medium">DTR Name:</span> <span class="font-bold text-slate-900 block">ABCD TRANSFORMER</span></p>
+                            <p><span class="text-slate-500 font-medium">DTR Code:</span> <span class="font-bold text-slate-900 block">DTR-100254</span></p>
+                            <p><span class="text-slate-500 font-medium">Feeder:</span> <span class="font-bold text-blue-700 block">KAROND FEEDER</span></p>
+                        </div>
+                        <div class="space-y-1 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                            <p class="flex justify-between"><span class="text-slate-500">Total:</span> <span class="font-extrabold text-slate-900">85</span></p>
+                            <p class="flex justify-between"><span class="text-emerald-600 font-bold">Surveyed:</span> <span class="font-extrabold text-emerald-600">42</span></p>
+                            <p class="flex justify-between"><span class="text-amber-600 font-bold">Pending:</span> <span class="font-extrabold text-amber-600">43</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-base"></i>
+                    <input type="text" placeholder="Search by Pole Number..." class="w-full pl-10 pr-3 py-3 border border-slate-300 bg-white rounded-2xl text-slate-900 font-bold text-base">
+                </div>
+
+                <div class="flex justify-between items-center px-1">
+                    <h3 class="font-black text-sm text-slate-800">Existing Pole List <span class="text-xs text-slate-500 font-bold">(Total: 8)</span></h3>
+                </div>
+
+                <div id="pole-list-container" class="space-y-3">
+                    <!-- Pole 1 Card -->
+                    <div onclick="openPoleConsumerSurvey('1')" class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3 hover:border-blue-500 transition cursor-pointer">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-100 text-blue-800 font-black rounded-2xl flex items-center justify-center text-sm border border-blue-300">01</div>
+                                <h4 class="font-extrabold text-slate-900 text-base">Pole No. : 1</h4>
+                            </div>
+                            <span class="bg-amber-100 text-amber-900 text-[10px] font-black px-2.5 py-1 rounded-full border border-amber-300">In Progress</span>
+                        </div>
+                        <div class="flex justify-around bg-slate-50 p-2 rounded-2xl text-center text-xs border border-slate-100">
+                            <div><p class="text-[10px] text-slate-400">Total</p><p class="font-extrabold text-slate-800 text-sm">15</p></div>
+                            <div class="border-r border-slate-200"></div>
+                            <div><p class="text-[10px] text-slate-400">Surveyed</p><p class="font-extrabold text-emerald-600 text-sm">12</p></div>
+                            <div class="border-r border-slate-200"></div>
+                            <div><p class="text-[10px] text-slate-400">Pending</p><p class="font-extrabold text-amber-600 text-sm">3</p></div>
+                        </div>
+                    </div>
+
+                    <!-- Pole 5 Card -->
+                    <div onclick="openPoleConsumerSurvey('5')" class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3 hover:border-blue-500 transition cursor-pointer border-2 border-blue-600">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-600 text-white font-black rounded-2xl flex items-center justify-center text-sm">05</div>
+                                <h4 class="font-extrabold text-slate-900 text-base">Pole No. : 5</h4>
+                            </div>
+                            <span class="bg-amber-100 text-amber-900 text-[10px] font-black px-2.5 py-1 rounded-full border border-amber-300">In Progress</span>
+                        </div>
+                        <div class="flex justify-around bg-slate-50 p-2 rounded-2xl text-center text-xs border border-slate-100">
+                            <div><p class="text-[10px] text-slate-400">Total</p><p class="font-extrabold text-slate-800 text-sm">25</p></div>
+                            <div class="border-r border-slate-200"></div>
+                            <div><p class="text-[10px] text-slate-400">Surveyed</p><p class="font-extrabold text-emerald-600 text-sm">7</p></div>
+                            <div class="border-r border-slate-200"></div>
+                            <div><p class="text-[10px] text-slate-400">Pending</p><p class="font-extrabold text-amber-600 text-sm">18</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="openAddPoleModal()" class="w-full border-2 border-dashed border-blue-500 bg-blue-50/60 hover:bg-blue-100 text-[#00338D] font-extrabold p-3.5 rounded-2xl text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                    <i class="fa-solid fa-plus text-base"></i>
+                    <span>Add New Pole</span>
+                </button>
+            </section>
+
+
+            <!-- ================= SCREEN 7: CONSUMER IDENTIFICATION ================= -->
+            <section id="screen-consumer-id" class="hidden space-y-4">
+                <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-center gap-3 border-b pb-2.5 border-slate-100">
+                        <div class="w-10 h-10 bg-blue-50 text-blue-700 rounded-xl flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-tower-cell"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-semibold">DTR</p>
+                            <h3 id="cid-dtr-title" class="font-extrabold text-slate-900 text-sm">DTR001 - Govindpura</h3>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs pt-1">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-tower-observation text-blue-600 text-sm"></i>
+                            <span class="text-slate-500 font-semibold">Pole No. :</span>
+                            <span id="cid-pole-no" class="font-extrabold text-slate-900 text-sm">5</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-blue-50 text-[#00338D] px-3 py-1 rounded-xl font-extrabold text-xs">
+                            <i class="fa-solid fa-user-group text-xs"></i>
+                            <span>Consumer : 7 of 25</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="font-extrabold text-base text-slate-900">Identify Consumer</h3>
+                        <p class="text-xs text-slate-500 font-medium">Select any one option to find the consumer</p>
+                    </div>
+
+                    <!-- Option 1: Scan MSN -->
+                    <button onclick="openSearchInputModal('Scan MSN')" class="w-full bg-purple-50/50 border border-purple-200 hover:border-purple-400 p-4 rounded-2xl text-left flex items-center justify-between transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-purple-100 text-purple-700 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-qrcode"></i></div>
+                            <div><h4 class="font-extrabold text-slate-900 text-sm">Scan MSN</h4><p class="text-xs text-slate-500">Scan meter barcode / QR code</p></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-purple-600"></i>
+                    </button>
+
+                    <!-- Option 2: Enter MSN -->
+                    <button onclick="openSearchInputModal('Enter MSN')" class="w-full bg-emerald-50/50 border border-emerald-200 hover:border-emerald-400 p-4 rounded-2xl text-left flex items-center justify-between transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-hashtag"></i></div>
+                            <div><h4 class="font-extrabold text-slate-900 text-sm">Enter MSN</h4><p class="text-xs text-slate-500">Manually enter 10 digit MSN</p></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-emerald-600"></i>
+                    </button>
+
+                    <!-- Option 3: Search by IVRS -->
+                    <button onclick="openSearchInputModal('Search by IVRS')" class="w-full bg-amber-50/50 border border-amber-200 hover:border-amber-400 p-4 rounded-2xl text-left flex items-center justify-between transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-user"></i></div>
+                            <div><h4 class="font-extrabold text-slate-900 text-sm">Search by IVRS</h4><p class="text-xs text-slate-500">Search using consumer number (IVRS)</p></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-amber-600"></i>
+                    </button>
+
+                    <div class="flex items-center gap-3 my-2">
+                        <div class="flex-1 border-t border-slate-200"></div>
+                        <span class="text-xs font-bold text-slate-400">OR</span>
+                        <div class="flex-1 border-t border-slate-200"></div>
+                    </div>
+
+                    <!-- Option 4: Consumer Not Accessible -->
+                    <button onclick="openNotAccessibleModal()" class="w-full bg-red-50/60 border border-red-200 hover:border-red-400 p-4 rounded-2xl text-left flex items-center justify-between transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-lock"></i></div>
+                            <div><h4 class="font-extrabold text-red-900 text-sm">Consumer Not Accessible</h4><p class="text-xs text-slate-500">Use this option if meter is not accessible</p></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-red-600"></i>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 8: EXISTING CONSUMER SURVEY ================= -->
+            <section id="screen-existing-consumer-survey" class="hidden space-y-4">
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-2xl text-xs text-blue-900 font-semibold flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-circle-info text-blue-600 text-base"></i>
+                    <span>Consumer found in Master Data. Please capture meter photo to verify.</span>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-4">
+                    <h3 class="font-extrabold text-base text-[#00338D] border-b pb-2">Consumer Field Verification</h3>
+                    
+                    <div class="bg-slate-50 p-3 rounded-2xl border space-y-2 text-xs">
+                        <p><span class="text-slate-500 font-medium">Consumer Name:</span> <span class="font-bold text-slate-900 block">Ramesh Kumar</span></p>
+                        <p><span class="text-slate-500 font-medium">IVRS No:</span> <span class="font-bold text-slate-900 block">100012345678</span></p>
+                        <p><span class="text-slate-500 font-medium">MSN:</span> <span class="font-bold text-slate-900 block">PH00012345</span></p>
+                        <p><span class="text-slate-500 font-medium">Address:</span> <span class="font-bold text-slate-900 block">Ward No. 12, Govindpura, Bhopal (MP)</span></p>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs text-slate-700 font-bold block">Meter Photo <span class="text-red-500">(Mandatory) *</span></label>
+                        <div class="border-2 border-dashed border-blue-400 bg-blue-50/50 rounded-2xl p-5 text-center cursor-pointer hover:bg-blue-50">
+                            <i class="fa-solid fa-camera text-blue-600 text-3xl mb-1"></i>
+                            <p class="text-sm text-blue-900 font-extrabold">Tap to Capture Meter Photo</p>
+                            <p class="text-xs text-slate-400">Ensure photo is clear and reading is visible</p>
+                        </div>
+                    </div>
+
+                    <button onclick="saveExistingConsumer()" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-black py-4 rounded-2xl text-base shadow-lg transition">
+                        Save Consumer
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 9: ADD NEW CONSUMER FORM ================= -->
+            <section id="screen-add-new-consumer" class="hidden space-y-4">
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-2xl text-xs text-blue-900 font-semibold flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-circle-info text-blue-600 text-base"></i>
+                    <span>You are adding this consumer as New. This consumer will be mapped to current DTR & Pole.</span>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-4">
+                    <div class="space-y-2 border-b pb-3 border-slate-100">
+                        <h4 class="font-extrabold text-xs text-[#00338D] uppercase tracking-wider"><i class="fa-solid fa-location-dot mr-1"></i> Auto Captured Details (Read Only)</h4>
+                        <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-2xl border">
+                            <p><span class="text-slate-400 block text-[10px]">Zone/DC:</span> <span class="font-bold">KAROND</span></p>
+                            <p><span class="text-slate-400 block text-[10px]">Pole Number:</span> <span class="font-bold">Pole - 12</span></p>
+                            <p><span class="text-slate-400 block text-[10px]">Feeder:</span> <span class="font-bold">KAROND FEEDER</span></p>
+                            <p><span class="text-slate-400 block text-[10px]">DTR:</span> <span class="font-bold">DTR-100254</span></p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wider"><i class="fa-solid fa-user mr-1"></i> Consumer Details</h4>
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">Consumer Name <span class="text-red-500">*</span></label>
+                            <input id="new-consumer-name" type="text" value="Rahul Kumar" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">Address <span class="text-red-500">*</span></label>
+                            <textarea id="new-consumer-address" rows="2" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">123, Sector B, Govindpura, Bhopal - 462023</textarea>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">Landmark <span class="text-slate-400 font-normal">(Optional)</span></label>
+                            <input type="text" placeholder="Enter landmark" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">Mobile No. <span class="text-slate-400 font-normal">(Optional)</span></label>
+                            <input id="new-consumer-mobile" type="text" value="9876543210" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 border-t pt-3 border-slate-100">
+                        <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wider"><i class="fa-solid fa-gauge mr-1"></i> Meter Details</h4>
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">New MSN <span class="text-red-500">*</span></label>
+                            <input id="new-consumer-msn" type="text" value="9876543210456" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-700 font-bold block mb-1">Phase <span class="text-red-500">*</span></label>
+                            <select id="new-consumer-phase" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base">
+                                <option>Single Phase</option>
+                                <option>Three Phase</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1 border-t pt-3 border-slate-100">
+                        <label class="text-xs text-slate-700 font-bold block">Meter Photo <span class="text-red-500">(Mandatory) *</span></label>
+                        <div class="border-2 border-dashed border-emerald-400 bg-emerald-50/40 rounded-2xl p-4 text-center cursor-pointer hover:bg-emerald-50">
+                            <i class="fa-solid fa-camera text-emerald-600 text-2xl mb-1"></i>
+                            <p class="text-xs text-emerald-900 font-extrabold">Photo captured successfully ✓</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="showScreen('screen-consumer-id')" class="w-1/3 bg-white border border-slate-300 text-slate-700 font-bold py-3.5 rounded-2xl text-sm">Cancel</button>
+                        <button onclick="proceedToVerifyNewConsumer()" class="w-2/3 bg-[#00338D] hover:bg-blue-900 text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md">Save New Consumer</button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 10: VERIFY NEW CONSUMER DETAILS ================= -->
+            <section id="screen-verify-new-consumer" class="hidden space-y-4">
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-2xl text-xs text-blue-900 font-semibold flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-circle-info text-blue-600 text-base"></i>
+                    <span>Please verify the details below before confirming.</span>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
+                    <h3 class="font-extrabold text-base text-[#00338D] border-b pb-2">Consumer Details</h3>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">MSN:</span> <span id="v-msn" class="font-extrabold text-slate-900">9876543210456</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Consumer Name:</span> <span id="v-name" class="font-extrabold text-slate-900">Rahul Kumar</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Mobile No.:</span> <span id="v-mobile" class="font-extrabold text-slate-900">9876543210</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Phase:</span> <span id="v-phase" class="font-extrabold text-slate-900">Single Phase</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-500 font-medium">Address:</span> <span id="v-address" class="font-extrabold text-slate-900 text-right w-1/2">123, Sector B, Govindpura, Bhopal</span></div>
+                    </div>
+
+                    <button onclick="confirmNewConsumerSave()" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-black py-4 rounded-2xl text-base shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>CONFIRM</span>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 11: DTR SURVEY FORM ================= -->
+            <section id="screen-dtr-survey" class="hidden space-y-4">
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-2xl text-xs text-blue-900 font-semibold flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-circle-info text-blue-600 text-base"></i>
+                    <span>All fields marked with <span class="text-red-500 font-bold">*</span> are mandatory.</span>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-5">
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-base text-[#00338D] flex items-center gap-2 border-b pb-2 border-slate-100">
+                            <i class="fa-solid fa-location-dot text-blue-600 text-lg"></i> 1. Select Hierarchy
+                        </h3>
+
+                        <div class="space-y-3">
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Region *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Bhopal</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Circle *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>City Circle Bhopal</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Substation *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Karond Substation</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">Feeder *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-extrabold text-base"><option>FDR001 - Karond Feeder</option></select></div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="text-xs text-slate-700 font-bold">DTR <span class="text-red-500">*</span></label>
+                                    <button onclick="handleAddNewDTR()" class="text-xs bg-blue-100 text-[#00338D] border border-blue-300 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1 hover:bg-blue-200 transition">
+                                        <i class="fa-solid fa-plus text-xs"></i> Add New DTR
+                                    </button>
+                                </div>
+                                <select id="dtr-select" onchange="onDTRSelectChange()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option value="DTR100254">DTR100254 - ABC Road DTR</option>
+                                    <option value="DTR100255">DTR100255 - Market Yard DTR</option>
+                                    <option value="NEW_DTR">+ Add New DTR</option>
+                                </select>
+                            </div>
+
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Code</label><input id="dtr-code-input" type="text" value="DTR100254" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base"></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Name</label><input id="dtr-name-input" type="text" value="ABC Road DTR" readonly class="w-full bg-slate-50 p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2 border-t border-slate-100">
+                        <h3 class="font-bold text-base text-emerald-700 flex items-center gap-2 border-b pb-2 border-slate-100">
+                            <i class="fa-solid fa-bolt text-emerald-600 text-lg"></i> 2. DTR Information
+                        </h3>
+
+                        <div class="space-y-3">
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Capacity *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>100 kVA</option><option>200 kVA</option></select></div>
+                            <div><label class="text-xs text-slate-700 font-bold block mb-1">DTR Condition *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Normal</option><option>Defective</option></select></div>
+
+                            <div>
+                                <label class="text-xs text-slate-700 font-bold block mb-1">Is Smart Meter Available? <span class="text-red-500">*</span></label>
+                                <select id="dtr-smart-meter-select" onchange="toggleDTRSmartMeterBlock()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-extrabold text-base">
+                                    <option value="YES">Yes</option>
+                                    <option value="NO">No</option>
+                                </select>
+                            </div>
+
+                            <div id="dtr-smart-meter-block" class="bg-emerald-50/50 border border-emerald-300 rounded-2xl p-3.5 space-y-3">
+                                <div class="flex items-center gap-1.5 text-emerald-800 text-xs font-bold"><i class="fa-solid fa-circle-check text-emerald-600"></i> Smart Meter Available</div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">New MSN *</label><input type="text" value="SM12345678" class="w-full p-3 border border-slate-300 rounded-2xl bg-white text-slate-900 font-bold text-base"></div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">New Meter Make *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Secure</option><option>L&T</option></select></div>
+                                <div>
+                                    <label class="text-xs text-slate-700 font-bold block mb-1">External CT Ratio *</label>
+                                    <select id="dtr-ct-ratio" onchange="calculateDTRMF()" class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-extrabold text-base">
+                                        <option value="200/5">200/5</option>
+                                        <option value="100/5">100/5</option>
+                                    </select>
+                                </div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">MF (Auto)</label><input id="dtr-mf-value" type="text" value="40" readonly class="w-full bg-slate-100 p-3 border border-slate-300 rounded-2xl text-slate-900 font-black text-lg"></div>
+                            </div>
+
+                            <div id="dtr-old-meter-block" class="hidden bg-red-50/50 border border-red-300 rounded-2xl p-3.5 space-y-3">
+                                <div class="flex items-center gap-1.5 text-red-800 text-xs font-bold"><i class="fa-solid fa-circle-xmark text-red-600"></i> Smart Meter Not Available</div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Number *</label><input type="text" placeholder="Enter Old Meter No." class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"></div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Make</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Secure</option><option>L&T</option></select></div>
+                                <div><label class="text-xs text-slate-700 font-bold block mb-1">Old Meter Condition *</label><select class="w-full p-3 border border-slate-300 rounded-2xl bg-white font-bold text-base"><option>Normal</option><option>Defective</option><option>Burnt</option></select></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2 border-t border-slate-100">
+                        <h3 class="font-bold text-base text-purple-800 flex items-center gap-2 border-b pb-2 border-slate-100">
+                            <i class="fa-solid fa-camera text-purple-600 text-lg"></i> 3. Photo Capture
+                        </h3>
+                        <div class="border-2 border-dashed border-purple-300 bg-purple-50/40 rounded-2xl p-4 text-center cursor-pointer"><i class="fa-solid fa-camera text-purple-600 text-2xl mb-1"></i><p class="text-sm text-purple-900 font-extrabold">Tap to Capture DTR Photo</p></div>
+                    </div>
+
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="showScreen('screen-dashboard')" class="w-1/3 bg-white border border-slate-300 text-slate-700 font-bold p-3.5 rounded-2xl text-sm">Back</button>
+                        <button onclick="openConfirmModal('dtr')" class="w-2/3 bg-[#00338D] hover:bg-blue-900 text-white font-bold p-3.5 rounded-2xl text-sm shadow-lg">Submit DTR Details</button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= SCREEN 12: SLD UPLOAD SCREEN ================= -->
+            <section id="screen-sld-upload" class="hidden space-y-4">
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-3 rounded-2xl text-xs text-yellow-900 font-medium">
+                    <i class="fa-solid fa-file-pdf mr-1"></i> Final Step: Single Line Diagram (SLD) Upload.
+                </div>
+
+                <div class="bg-white border rounded-3xl p-5 text-center space-y-4 shadow-sm">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto"><i class="fa-solid fa-file-arrow-up"></i></div>
+                    <div><h3 class="font-bold text-slate-800 text-base">Upload Feeder SLD Document</h3><p class="text-xs text-slate-500 mt-1">Upload PDF or JPG image of SLD diagram</p></div>
+
+                    <div class="border-2 border-dashed border-slate-300 rounded-2xl p-6 bg-slate-50 cursor-pointer hover:bg-slate-100 transition">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-400 mb-2"></i>
+                        <p class="text-xs font-semibold text-slate-600">Click to Select SLD File</p>
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        <button onclick="openConfirmModal('sld_upload')" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-bold py-3.5 rounded-2xl shadow transition text-xs">Upload SLD & Submit</button>
+                        <button onclick="openConfirmModal('sld_skip')" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3.5 rounded-2xl transition text-xs">Skip for Now (Upload Later)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOAST NOTIFICATION -->
+            <div id="status-toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 z-50 w-[90%] max-w-xs">
+                <i id="toast-icon" class="fa-solid fa-circle-info text-yellow-400"></i>
+                <span id="toast-msg">Status Updated</span>
+            </div>
+
+        </main>
+
+
+        <!-- ================= MODAL: SEARCH INPUT POPUP ================= -->
+        <div id="search-input-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-5 max-w-xs w-full space-y-4 shadow-2xl">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <h3 id="search-modal-title" class="font-extrabold text-slate-900 text-base">Enter MSN</h3>
+                    <button onclick="closeModal('search-input-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-700 block">Enter Number *</label>
+                    <input id="modal-search-val" type="text" placeholder="Type here..." value="PH00012345" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                    <p class="text-[10px] text-slate-400">Type 'PH00012345' for Found or anything else for Not Found Demo.</p>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button onclick="closeModal('search-input-modal')" class="flex-1 bg-slate-100 text-slate-700 font-bold py-3 rounded-2xl text-xs">CANCEL</button>
+                    <button onclick="executeConsumerSearchFromModal()" class="flex-1 bg-[#00338D] text-white font-extrabold py-3 rounded-2xl text-xs shadow-md">SEARCH</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= MODAL: MASTER DATA CONSUMER FOUND ================= -->
+        <div id="master-found-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-5 max-w-xs w-full space-y-4 shadow-2xl">
+                <h3 class="font-extrabold text-[#00338D] text-base border-b pb-2">Consumer Details (From Master)</h3>
+
+                <div class="space-y-3 text-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-blue-50 text-blue-700 rounded-xl flex items-center justify-center"><i class="fa-solid fa-user"></i></div>
+                        <div><p class="text-[10px] text-slate-400">Consumer Name</p><p class="font-extrabold text-slate-900">Ramesh Kumar</p></div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-purple-50 text-purple-700 rounded-xl flex items-center justify-center"><i class="fa-solid fa-id-card"></i></div>
+                        <div><p class="text-[10px] text-slate-400">IVRS / Consumer No.</p><p class="font-extrabold text-slate-900">100012345678</p></div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-emerald-50 text-emerald-700 rounded-xl flex items-center justify-center"><i class="fa-solid fa-hashtag"></i></div>
+                        <div><p class="text-[10px] text-slate-400">MSN</p><p class="font-extrabold text-slate-900">PH00012345</p></div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-amber-50 text-amber-700 rounded-xl flex items-center justify-center"><i class="fa-solid fa-bolt"></i></div>
+                        <div><p class="text-[10px] text-slate-400">Phase</p><p class="font-extrabold text-slate-900">Single Phase</p></div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-blue-50 text-blue-700 rounded-xl flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
+                        <div><p class="text-[10px] text-slate-400">Address</p><p class="font-extrabold text-slate-900">Ward No. 12, Govindpura, Bhopal (MP)</p></div>
+                    </div>
+                </div>
+
+                <button onclick="proceedExistingVerification()" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-extrabold py-3 rounded-2xl text-xs shadow-md">
+                    PROCEED TO FIELD VERIFICATION
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= MODAL: CONSUMER NOT FOUND ================= -->
+        <div id="consumer-not-found-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-5 max-w-xs w-full text-center space-y-4 shadow-2xl border border-slate-100">
+                <div class="w-14 h-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold border-2 border-red-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-black text-slate-900 text-lg">Consumer Not Found</h3>
+                    <p class="text-xs text-slate-500 mt-1">The entered / scanned MSN was not found in the Master Database.</p>
+                </div>
+
+                <div class="bg-blue-50/60 p-3 rounded-2xl border border-blue-200">
+                    <p class="text-[10px] text-blue-700 font-bold uppercase">MSN Searched</p>
+                    <p id="searched-msn-display" class="text-base font-black text-slate-900">PH00012345</p>
+                </div>
+
+                <p class="text-xs font-bold text-slate-400">What would you like to do?</p>
+
+                <div class="space-y-2 text-left">
+                    <button onclick="startAddNewConsumerFlow()" class="w-full bg-blue-50 border border-blue-200 hover:bg-blue-100 p-3 rounded-2xl flex items-center justify-between transition">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-user-plus text-blue-700 text-lg"></i>
+                            <div><p class="font-extrabold text-blue-900 text-xs">Add New Consumer</p><p class="text-[10px] text-slate-500">Register under current DTR & Pole</p></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-blue-600 text-xs"></i>
+                    </button>
+
+                    <button onclick="closeModal('consumer-not-found-modal')" class="w-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 p-3 rounded-2xl flex items-center justify-between transition">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-rotate-left text-emerald-700 text-lg"></i>
+                            <div><p class="font-extrabold text-emerald-900 text-xs">Search Again</p><p class="text-[10px] text-slate-500">Re-enter or scan MSN again</p></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-emerald-600 text-xs"></i>
+                    </button>
+
+                    <button onclick="closeModal('consumer-not-found-modal')" class="w-full bg-red-50 border border-red-200 hover:bg-red-100 p-3 rounded-2xl flex items-center justify-between transition">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-xmark text-red-700 text-lg"></i>
+                            <div><p class="font-extrabold text-red-900 text-xs">Cancel</p><p class="text-[10px] text-slate-500">Go back to previous screen</p></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-red-600 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= MODAL: FINISH DTR SURVEY POPUP ================= -->
+        <div id="finish-dtr-survey-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl border border-slate-100">
+                <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold border-2 border-amber-400">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-black text-slate-900 text-xl">Finish DTR Survey?</h3>
+                </div>
+
+                <div class="space-y-2 bg-blue-50/50 p-3 rounded-2xl border border-blue-100 text-left text-xs">
+                    <div class="flex justify-between items-center"><span class="text-slate-600 font-bold"><i class="fa-solid fa-flag text-blue-600 mr-1.5"></i> Total Poles Surveyed</span> <span class="font-black text-blue-900 text-base">12</span></div>
+                    <div class="flex justify-between items-center"><span class="text-slate-600 font-bold"><i class="fa-solid fa-users text-blue-600 mr-1.5"></i> Total Consumers Surveyed</span> <span class="font-black text-blue-900 text-base">118</span></div>
+                </div>
+
+                <p class="text-xs font-bold text-slate-600">Are you sure you want to finish this DTR survey?</p>
+
+                <div class="flex gap-2 pt-2">
+                    <button onclick="closeModal('finish-dtr-survey-modal')" class="flex-1 bg-white border border-blue-900 text-[#00338D] font-extrabold py-3.5 rounded-2xl text-xs">NO</button>
+                    <button onclick="proceedToSLDUploadPage()" class="flex-1 bg-[#00338D] hover:bg-blue-900 text-white font-extrabold py-3.5 rounded-2xl text-xs shadow-md">YES, FINISH</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= SAVE & NEXT / CONSUMER SUCCESS MODAL ================= -->
+        <div id="save-next-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl relative border border-slate-100">
+                
+                <button onclick="openFinishDTRModal()" class="absolute top-3.5 right-3.5 bg-blue-50 text-[#00338D] border border-blue-200 text-[10px] font-extrabold px-3 py-1.5 rounded-xl hover:bg-blue-100 transition shadow-sm">
+                    <i class="fa-solid fa-flag mr-1"></i> FINISH DTR
+                </button>
+
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-4xl font-bold border-2 border-emerald-400 shadow-sm mt-2">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                
+                <div>
+                    <h3 id="consumer-success-title" class="font-black text-slate-900 text-xl">Saved Successfully!</h3>
+                    <p class="text-xs text-slate-500 mt-1 font-bold">MSN: <span id="success-msn-val" class="text-blue-700">123456789012</span></p>
+                    <p class="text-xs text-slate-500 font-bold">Pole No: <span class="text-blue-700">5</span></p>
+                </div>
+
+                <div class="space-y-2.5 pt-2">
+                    <button onclick="actionNextConsumer()" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-black py-3.5 rounded-2xl text-sm shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>NEXT CONSUMER</span>
+                    </button>
+                    <button onclick="actionAddPole()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 rounded-2xl text-xs border border-slate-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus text-blue-700"></i>
+                        <span>ADD NEW POLE</span>
+                    </button>
+                    <button onclick="actionGoToPoleList()" class="w-full bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold py-3 rounded-2xl text-xs border border-slate-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-list text-slate-500"></i>
+                        <span>GO TO POLE LIST</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= MODAL: CONSUMER NOT ACCESSIBLE ================= -->
+        <div id="not-accessible-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-5 max-w-xs w-full space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <h3 class="font-extrabold text-slate-900 text-base">Consumer Not Accessible</h3>
+                    <button onclick="closeModal('not-accessible-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-xs font-bold text-slate-500">Select reason why consumer is not accessible:</p>
+                    
+                    <label class="flex items-center gap-2.5 p-2.5 border rounded-xl bg-slate-50 cursor-pointer hover:bg-slate-100 text-xs font-bold">
+                        <input type="radio" name="no_access_reason" checked class="accent-blue-700">
+                        <i class="fa-solid fa-house-lock text-blue-600"></i> Premises Locked
+                    </label>
+
+                    <label class="flex items-center gap-2.5 p-2.5 border rounded-xl bg-slate-50 cursor-pointer hover:bg-slate-100 text-xs font-bold">
+                        <input type="radio" name="no_access_reason" class="accent-blue-700">
+                        <i class="fa-solid fa-house text-blue-600"></i> Meter Installed Inside House
+                    </label>
+
+                    <label class="flex items-center gap-2.5 p-2.5 border rounded-xl bg-slate-50 cursor-pointer hover:bg-slate-100 text-xs font-bold">
+                        <input type="radio" name="no_access_reason" class="accent-blue-700">
+                        <i class="fa-solid fa-magnifying-glass text-blue-600"></i> Meter Not Found
+                    </label>
+
+                    <label class="flex items-center gap-2.5 p-2.5 border rounded-xl bg-slate-50 cursor-pointer hover:bg-slate-100 text-xs font-bold">
+                        <input type="radio" name="no_access_reason" class="accent-blue-700">
+                        <i class="fa-solid fa-circle-exclamation text-amber-600"></i> Access Not Available
+                    </label>
+
+                    <label class="flex items-center gap-2.5 p-2.5 border rounded-xl bg-slate-50 cursor-pointer hover:bg-slate-100 text-xs font-bold">
+                        <input type="radio" name="no_access_reason" class="accent-blue-700">
+                        <i class="fa-solid fa-user-slash text-purple-600"></i> Consumer Not Available
+                    </label>
+
+                    <label class="flex items-center gap-2.5 p-2.5 border rounded-xl bg-slate-50 cursor-pointer hover:bg-slate-100 text-xs font-bold">
+                        <input type="radio" name="no_access_reason" class="accent-blue-700">
+                        <i class="fa-solid fa-ban text-red-600"></i> Consumer Permanently Disconnected
+                    </label>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs text-slate-700 font-bold block">Capture Photo <span class="text-red-500">(Mandatory) *</span></label>
+                    <div class="border-2 border-dashed border-blue-300 bg-blue-50/50 rounded-2xl p-3 text-center cursor-pointer hover:bg-blue-50">
+                        <i class="fa-solid fa-camera text-blue-600 text-xl mb-0.5"></i>
+                        <p class="text-xs text-blue-900 font-extrabold">Tap to capture photo</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs text-slate-700 font-bold block mb-1">Remarks (Optional)</label>
+                    <textarea rows="2" class="w-full p-2.5 border border-slate-300 rounded-xl text-xs font-semibold" placeholder="Enter remarks..."></textarea>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button onclick="closeModal('not-accessible-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-2xl text-xs">CANCEL</button>
+                    <button onclick="saveNotAccessible()" class="flex-1 bg-[#00338D] hover:bg-blue-900 text-white font-extrabold py-2.5 rounded-2xl text-xs shadow-md">SAVE</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= MODAL: ADD NEW POLE MODAL ================= -->
+        <div id="add-pole-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl border border-slate-100">
+                <div class="w-14 h-14 bg-blue-100 text-[#00338D] rounded-full flex items-center justify-center mx-auto text-2xl font-bold border-2 border-blue-300">
+                    <i class="fa-solid fa-tower-observation"></i>
+                </div>
+                <div>
+                    <h3 class="font-black text-slate-800 text-lg">Create New Pole</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Enter details to add a pole under this DTR</p>
+                </div>
+
+                <div class="text-left space-y-3">
+                    <div>
+                        <label class="text-xs text-slate-700 font-bold block mb-1">Pole Name / Number <span class="text-red-500">*</span></label>
+                        <input id="new-pole-name" type="text" placeholder="e.g. Pole - 06" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-slate-700 font-bold block mb-1">Expected Consumers <span class="text-red-500">*</span></label>
+                        <input id="new-pole-consumers" type="number" placeholder="e.g. 15" class="w-full p-3 border border-slate-300 rounded-2xl text-slate-900 font-bold text-base">
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button onclick="closeModal('add-pole-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl text-xs">Cancel</button>
+                    <button onclick="saveNewPole()" class="flex-1 bg-[#00338D] hover:bg-blue-900 text-white font-extrabold py-3 rounded-2xl text-xs shadow-md">Create Pole</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= MODAL: CONFIRM MODAL ================= -->
+        <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-5 max-w-xs w-full text-center space-y-4 shadow-2xl">
+                <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto text-xl font-bold">❓</div>
+                <div>
+                    <h3 class="font-bold text-slate-800 text-sm">Are You Sure?</h3>
+                    <p id="confirm-modal-text" class="text-xs text-slate-500 mt-1">Do you want to submit the details?</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="closeModal('confirm-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-2xl text-xs">Cancel</button>
+                    <button onclick="proceedConfirm()" class="flex-1 bg-[#00338D] hover:bg-blue-900 text-white font-bold py-2.5 rounded-2xl text-xs shadow">Yes, Submit</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= MODAL: FEEDER SAVED SUCCESS MODAL ================= -->
+        <div id="feeder-success-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl">
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-4xl font-bold border-2 border-emerald-400">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-black text-slate-900 text-lg">Feeder Details Saved Successfully!</h3>
+                <div class="space-y-2 pt-2">
+                    <button onclick="closeModal('feeder-success-modal'); showScreen('screen-dtr-survey');" class="w-full bg-[#00338D] hover:bg-blue-900 text-white font-black py-3.5 rounded-2xl text-sm shadow-md">Start DTR Survey</button>
+                    <button onclick="closeModal('feeder-success-modal'); showScreen('screen-dashboard');" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-2xl text-xs border">Go to Dashboard</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Application JavaScript Logic -->
+    <script>
+        let currentScreen = 'screen-login';
+        let currentAction = '';
+
+        function performLogin() {
+            document.getElementById('screen-login').classList.add('hidden');
+            document.getElementById('main-header').classList.remove('hidden');
+            showScreen('screen-dashboard');
+        }
+
+        // Screen Switcher + Auto Scroll-Top Fix
+        function showScreen(screenId) {
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+            currentScreen = screenId;
+
+            // SCROLL TOP FIX: Always scroll main content container to top when opening any screen
+            document.getElementById('main-content').scrollTop = 0;
+
+            const backBtn = document.getElementById('back-btn');
+            const title = document.getElementById('header-title');
+            const sub = document.getElementById('header-subtitle');
+
+            if (screenId === 'screen-dashboard') {
+                backBtn.classList.add('hidden');
+                title.innerText = "SEAS Audit";
+                sub.innerText = "MPMKVVCL Portal";
+            } else if (screenId === 'screen-feeder-dtr-module') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "Feeder to DTR Audit";
+                sub.innerText = "Select Module Option";
+            } else if (screenId === 'screen-feeder-survey') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "Feeder Survey";
+                sub.innerText = "Start DTR Survey";
+            } else if (screenId === 'screen-dtr-consumer-module') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "DTR to Consumer Audit";
+                sub.innerText = "Select Module Option";
+            } else if (screenId === 'screen-dtr-selection') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "DTR Selection";
+                sub.innerText = "Consumer Audit";
+            } else if (screenId === 'screen-pole-selection') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "Pole Selection";
+                sub.innerText = "Select or Add Pole";
+            } else if (screenId === 'screen-consumer-id') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "Consumer Identification";
+                sub.innerText = "DTR to Consumer Audit Survey";
+            } else if (screenId === 'screen-existing-consumer-survey') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "Consumer Field Verification";
+                sub.innerText = "Master Data Match";
+            } else if (screenId === 'screen-add-new-consumer') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "Add New Consumer";
+                sub.innerText = "DTR to Consumer Audit";
+            } else if (screenId === 'screen-verify-new-consumer') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "Verify New Consumer Details";
+                sub.innerText = "Confirm Before Saving";
+            } else if (screenId === 'screen-dtr-survey') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "DTR Survey";
+                sub.innerText = "DTR to Consumer Audit";
+            } else if (screenId === 'screen-sld-upload') {
+                backBtn.classList.remove('hidden');
+                title.innerText = "Upload SLD Diagram";
+                sub.innerText = "Feeder Audit";
+            }
+        }
+
+        function goBackHandler() {
+            if (currentScreen === 'screen-consumer-id') showScreen('screen-pole-selection');
+            else if (currentScreen === 'screen-pole-selection') showScreen('screen-dtr-selection');
+            else if (currentScreen === 'screen-dtr-selection') showScreen('screen-dtr-consumer-module');
+            else if (currentScreen === 'screen-feeder-survey') showScreen('screen-feeder-dtr-module');
+            else if (currentScreen === 'screen-dtr-consumer-module' || currentScreen === 'screen-feeder-dtr-module' || currentScreen === 'screen-dtr-survey') showScreen('screen-dashboard');
+            else showScreen('screen-dashboard');
+        }
+
+        // Feeder Form Dynamic Functions
+        function toggleCTPTReason() {
+            const val = document.getElementById('ctpt-available').value;
+            const reasonBox = document.getElementById('ctpt-reason-box');
+            const reasonSelect = document.getElementById('ctpt-reason-select');
+            
+            if (val === 'NO') {
+                reasonBox.classList.remove('opacity-50');
+                reasonSelect.removeAttribute('disabled');
+                reasonSelect.classList.remove('bg-slate-50');
+                reasonSelect.classList.add('bg-white', 'border-red-300');
+            } else {
+                reasonBox.classList.add('opacity-50');
+                reasonSelect.setAttribute('disabled', 'true');
+                reasonSelect.classList.add('bg-slate-50');
+                reasonSelect.classList.remove('bg-white', 'border-red-300');
+            }
+        }
+
+        function calculateMF() {
+            const ratio = document.getElementById('me-ct-ratio').value;
+            const mfMap = { '100/5': '2000', '150/5': '3000', '200/5': '4000', '300/5': '6000' };
+            document.getElementById('mf-value').value = mfMap[ratio] || '2000';
+        }
+
+        function toggleMeterDetails(val) {
+            const yesBlock = document.getElementById('if-yes-meter-block');
+            const noBlock = document.getElementById('if-no-meter-block');
+
+            if (val === 'YES') {
+                yesBlock.classList.remove('hidden');
+                noBlock.classList.add('hidden');
+            } else {
+                yesBlock.classList.add('hidden');
+                noBlock.classList.remove('hidden');
+            }
+        }
+
+        function updateCharCount() {
+            const text = document.getElementById('observation-textarea').value;
+            document.getElementById('char-counter').innerText = `${text.length} / 500`;
+        }
+
+        function resetFeederForm() {
+            document.getElementById('observation-textarea').value = '';
+            updateCharCount();
+            showToast("Feeder Form Reset!");
+        }
+
+        // DTR Form Dynamic Functions
+        function handleAddNewDTR() {
+            const select = document.getElementById('dtr-select');
+            select.value = "NEW_DTR";
+            
+            const codeInput = document.getElementById('dtr-code-input');
+            const nameInput = document.getElementById('dtr-name-input');
+            
+            codeInput.value = "";
+            codeInput.removeAttribute('readonly');
+            codeInput.placeholder = "Enter New DTR Code";
+            
+            nameInput.value = "";
+            nameInput.removeAttribute('readonly');
+            nameInput.placeholder = "Enter New DTR Name";
+            
+            codeInput.focus();
+            showToast("Type New DTR Code & Name below!");
+        }
+
+        function onDTRSelectChange() {
+            const val = document.getElementById('dtr-select').value;
+            const codeInput = document.getElementById('dtr-code-input');
+            const nameInput = document.getElementById('dtr-name-input');
+            
+            if (val === 'NEW_DTR') {
+                handleAddNewDTR();
+            } else if (val === 'DTR100254') {
+                codeInput.value = "DTR100254";
+                codeInput.setAttribute('readonly', 'true');
+                nameInput.value = "ABC Road DTR";
+                nameInput.setAttribute('readonly', 'true');
+            } else if (val === 'DTR100255') {
+                codeInput.value = "DTR100255";
+                codeInput.setAttribute('readonly', 'true');
+                nameInput.value = "Market Yard DTR";
+                nameInput.setAttribute('readonly', 'true');
+            }
+        }
+
+        function toggleDTRSmartMeterBlock() {
+            const val = document.getElementById('dtr-smart-meter-select').value;
+            if (val === 'YES') {
+                document.getElementById('dtr-smart-meter-block').classList.remove('hidden');
+                document.getElementById('dtr-old-meter-block').classList.add('hidden');
+            } else {
+                document.getElementById('dtr-smart-meter-block').classList.add('hidden');
+                document.getElementById('dtr-old-meter-block').classList.remove('hidden');
+            }
+        }
+
+        function calculateDTRMF() {
+            const ratio = document.getElementById('dtr-ct-ratio').value;
+            const mfMap = { '200/5': '40', '100/5': '20', '400/5': '80' };
+            document.getElementById('dtr-mf-value').value = mfMap[ratio] || '40';
+        }
+
+        function openPoleConsumerSurvey(poleNo) {
+            document.getElementById('cid-pole-no').innerText = poleNo;
+            showScreen('screen-consumer-id');
+        }
+
+        function openSearchInputModal(type) {
+            document.getElementById('search-modal-title').innerText = type;
+            document.getElementById('search-input-modal').classList.remove('hidden');
+        }
+
+        function executeConsumerSearchFromModal() {
+            closeModal('search-input-modal');
+            const val = document.getElementById('modal-search-val').value.trim();
+            if (val === 'PH00012345') {
+                document.getElementById('master-found-modal').classList.remove('hidden');
+            } else {
+                document.getElementById('searched-msn-display').innerText = val;
+                document.getElementById('consumer-not-found-modal').classList.remove('hidden');
+            }
+        }
+
+        function proceedExistingVerification() {
+            closeModal('master-found-modal');
+            showScreen('screen-existing-consumer-survey');
+        }
+
+        function saveExistingConsumer() {
+            openConfirmModal('existing_consumer');
+        }
+
+        function startAddNewConsumerFlow() {
+            closeModal('consumer-not-found-modal');
+            showScreen('screen-add-new-consumer');
+        }
+
+        function proceedToVerifyNewConsumer() {
+            document.getElementById('v-name').innerText = document.getElementById('new-consumer-name').value;
+            document.getElementById('v-address').innerText = document.getElementById('new-consumer-address').value;
+            document.getElementById('v-mobile').innerText = document.getElementById('new-consumer-mobile').value;
+            document.getElementById('v-msn').innerText = document.getElementById('new-consumer-msn').value;
+            document.getElementById('v-phase').innerText = document.getElementById('new-consumer-phase').value;
+
+            showScreen('screen-verify-new-consumer');
+        }
+
+        function confirmNewConsumerSave() {
+            document.getElementById('consumer-success-title').innerText = "New Consumer Added Successfully!";
+            document.getElementById('success-msn-val').innerText = document.getElementById('new-consumer-msn').value;
+            document.getElementById('save-next-modal').classList.remove('hidden');
+        }
+
+        function openNotAccessibleModal() {
+            document.getElementById('not-accessible-modal').classList.remove('hidden');
+        }
+
+        function saveNotAccessible() {
+            closeModal('not-accessible-modal');
+            document.getElementById('consumer-success-title').innerText = "Saved Successfully!";
+            document.getElementById('success-msn-val').innerText = "NOT ACCESSIBLE";
+            document.getElementById('save-next-modal').classList.remove('hidden');
+        }
+
+        // FIX: Finish DTR click handler without freeze
+        function openFinishDTRModal() {
+            closeModal('save-next-modal');
+            document.getElementById('finish-dtr-survey-modal').classList.remove('hidden');
+        }
+
+        function proceedToSLDUploadPage() {
+            closeModal('finish-dtr-survey-modal');
+            showScreen('screen-sld-upload');
+        }
+
+        function openConfirmModal(action) {
+            currentAction = action;
+            const confirmText = document.getElementById('confirm-modal-text');
+            
+            if (action === 'feeder') confirmText.innerText = "Are you sure you want to submit Feeder Details?";
+            else if (action === 'dtr') confirmText.innerText = "Are you sure you want to submit DTR details?";
+            else if (action === 'sld_upload') confirmText.innerText = "Are you sure you want to upload SLD and submit for approval?";
+            else if (action === 'sld_skip') confirmText.innerText = "Are you sure you want to skip SLD upload for now?";
+            else confirmText.innerText = "Are you sure you want to submit the details?";
+
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function proceedConfirm() {
+            closeModal('confirm-modal');
+
+            if (currentAction === 'feeder') {
+                document.getElementById('feeder-success-modal').classList.remove('hidden');
+            } else if (currentAction === 'existing_consumer') {
+                document.getElementById('consumer-success-title').innerText = "Saved Successfully!";
+                document.getElementById('success-msn-val').innerText = "PH00012345";
+                document.getElementById('save-next-modal').classList.remove('hidden');
+            } else if (currentAction === 'dtr') {
+                showToast("DTR Details Submitted for Approval!");
+                setTimeout(() => showScreen('screen-dashboard'), 1500);
+            } else if (currentAction === 'sld_upload') {
+                showToast("DTR Status: Pending for Manager Approval");
+                setTimeout(() => showScreen('screen-dashboard'), 1800);
+            } else if (currentAction === 'sld_skip') {
+                showToast("DTR Status: SLD Upload Pending");
+                setTimeout(() => showScreen('screen-dashboard'), 1800);
+            }
+        }
+
+        function actionNextConsumer() {
+            closeModal('save-next-modal');
+            showScreen('screen-consumer-id');
+            showToast("Ready for Next Consumer!");
+        }
+
+        function actionAddPole() {
+            closeModal('save-next-modal');
+            showScreen('screen-pole-selection');
+            showToast("Select or Add Pole!");
+        }
+
+        function actionGoToPoleList() {
+            closeModal('save-next-modal');
+            showScreen('screen-pole-selection');
+        }
+
+        function openAddPoleModal() {
+            document.getElementById('new-pole-name').value = '';
+            document.getElementById('new-pole-consumers').value = '';
+            document.getElementById('add-pole-modal').classList.remove('hidden');
+        }
+
+        function saveNewPole() {
+            const name = document.getElementById('new-pole-name').value || "Pole - 06";
+            const count = document.getElementById('new-pole-consumers').value || "10";
+
+            const container = document.getElementById('pole-list-container');
+            const newCard = document.createElement('div');
+            newCard.className = "bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3 hover:border-blue-400 transition cursor-pointer";
+            newCard.setAttribute('onclick', "openPoleConsumerSurvey('6')");
+            newCard.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-purple-100 text-purple-800 font-black rounded-2xl flex items-center justify-center text-sm border border-purple-300">
+                            NEW
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-base">${name}</h4>
+                        </div>
+                    </div>
+                    <span class="bg-slate-100 text-slate-700 text-[10px] font-black px-2.5 py-1 rounded-full border border-slate-300">Not Started</span>
+                </div>
+                <div class="flex justify-around bg-slate-50 p-2 rounded-2xl text-center text-xs border border-slate-100">
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-medium">Consumers</p>
+                        <p class="font-extrabold text-slate-800 text-sm">${count}</p>
+                    </div>
+                    <div class="border-r border-slate-200"></div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-medium">Surveyed</p>
+                        <p class="font-extrabold text-emerald-600 text-sm">0</p>
+                    </div>
+                    <div class="border-r border-slate-200"></div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-medium">Pending</p>
+                        <p class="font-extrabold text-amber-600 text-sm">${count}</p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newCard);
+            closeModal('add-pole-modal');
+            showToast(`New ${name} Created Successfully!`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('status-toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+    </script>
+</body>
+</html>
